@@ -43,8 +43,19 @@
 %\usepackage{xcolor}
 \usepackage[table]{xcolor}
 \usepackage[colorlinks,citecolor=blue,urlcolor=blue]{hyperref}
-\hypersetup{pdftitle={Winning probabilities in the generalized Alice HH vs Bob HT game},
- pdfauthor={Geoffrey R. Grimmett and Hugo Grimmett}}
+%\hypersetup{pdftitle={Winning probabilities in the generalized Alice HH vs Bob HT game},
+% pdfauthor={Geoffrey R. Grimmett and Hugo Grimmett}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black, %blue,
+    %filecolor=magenta,      
+    %urlcolor=cyan,
+    linktoc=all,
+    }
+    
+%\usepackage{tocloft}
+
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -83,7 +94,8 @@
 \newenvironment{problist}{\begin{list}{{\alph{mycount}}}%
    {\usecounter{mycount}\leftmargin=0pt\itemindent=1cm\labelwidth=1cm\itemsep 0pt}}{\end{list}}
 
-\RequirePackage[colorlinks,citecolor=blue,urlcolor=blue]{hyperref}
+%\RequirePackage[colorlinks,citecolor=blue,urlcolor=blue]{hyperref}
+%\usepackage{tocloft}
 \usepackage[final]{showkeys}
 \usepackage{breakurl}
 \newcommand{\grg}[1]{{\textcolor{red}
@@ -112,7 +124,7 @@
 \author{Hugo Grimmett}
 
 \date{25 December 2026}
-\subjclass[2020]{60C05, 05A15}
+\subjclass[2020]{60C05, 91A15, 05A15}
 \keywords{Coin tossing, Litt's game, overlapping words, generating function, Rouch\'e's theorem}
 
 \begin{document}
@@ -130,7 +142,24 @@ and have been verified formally in Lean.
 \end{abstract}
 \maketitle
 \setcounter{tocdepth}{1}
+
+% Entry text colors
+
+%\renewcommand{\cftsecfont}{\color{black}}
+%\renewcommand{\cftsubsecfont}{\color{darkgray}}
+
+% Page number colors
+%\renewcommand{\cftsecpagefont}{\color{blue}}
+%\renewcommand{\cftsubsecpagefont}{\color{teal}}
+
+
 \tableofcontents
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    %filecolor=magenta,      
+    %urlcolor=cyan,
+    }
 
 \section{Introduction}\label{sec:intro}
 The following coin-tossing game enjoyed some prominence on $\XX$ in 2024. A fair coin is tossed $n$ times.
@@ -1580,7 +1609,7 @@ The formal development uses only the standard axioms of Lean, namely
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It
 contains no admitted proofs or additional axioms.
 
-The Lean formalisation, together with the manuscript and instructions for reproducing the verification, is available in the AbSharp2-reproduction directory (\url{https://github.com/jeffgrimmett/AbSharp2-reproduction}) of the project repository. The folder contains the source files and a README describing how to build the manuscript and check the Lean development.
+The Lean formalisation, together with the manuscript and instructions for reproducing the verification, is available in the AbSharp2-reproduction directory (\url{https://github.com/jeffgrimmett/AbSharp2-reproduction}). The folder contains the source files and a README describing how to build the manuscript and check the Lean development.
 
 \par\endgroup
 

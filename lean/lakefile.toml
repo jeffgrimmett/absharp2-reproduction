@@ -1,0 +1,13 @@
+name = "Connected"
+defaultTargets = ["Connected"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "2818cc6c86f4df53b62f81910ae08a5b5ac1e930"
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Connected"

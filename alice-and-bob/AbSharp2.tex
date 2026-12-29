@@ -1,0 +1,1600 @@
+\begin{filecontents*}{ab-literature.bib}
+@article{BHMS,
+ author={Basdevant, Anne-Laure and H{\'e}nard, Olivier and
+ Maurel-Segala, {\'E}douard and Singh, Arvind},
+ title={On cases where {Litt}'s game is fair},
+ journal={C. R. Math. Acad. Sci. Paris}, volume={363}, year={2025},
+ pages={977--984}, note={\url{https://doi.org/10.5802/crmath.783}}}
+@article{G,
+ author={Grimmett, Geoffrey R.},
+ title={{Alice} and {Bob} on {$\XX$}: Reversal, coupling, renewal},
+ journal={Amer. Math. Monthly}, volume={133}, year={2026},
+ number={5}, pages={439--451}, note={\url{https://doi.org/10.1080/00029890.2025.2563436}}}
+@article{JNS,
+ author={Janson, Svante and Nica, Mihai and Segert, Simon},
+ title={The generalized {Alice HH} vs {Bob HT} problem},
+ journal={J. Theoret. Probab.}, volume={38}, number={4},
+ year={2025}, pages={Paper No. 83, 52 pp.},
+ note={\url{https://doi.org/10.1007/s10959-025-01452-7}}}
+@misc{EZ,
+ author={Ekhad, Shalosh B. and Zeilberger, Doron},
+ title={How to answer questions of the type: if you toss a coin $n$ times, how likely is {HH} to show up more than {HT}?},
+ year={2024}, howpublished={\url{https://arxiv.org/abs/2405.13561}}}
+@misc{L,
+  author        = {Laschos, Vaios},
+  title         = {Finite-horizon win probabilities in {Litt}'s game},
+  year          = {2026},
+  note={\url{https://arxiv.org/html/2612.29309}},
+}
+@misc{Litt,
+ author={Litt, Daniel}, year={2024},
+ howpublished={\url{https://x.com/littmath/status/1769044719034647001}}}
+@misc{Segert,
+ author={Segert, Simon},
+ title={A proof that {HT} is more likely to outnumber {HH} than vice versa in a sequence of $n$ coin flips},
+ year={2024}, howpublished={\url{https://arxiv.org/abs/2405.16660}}}
+@article{FW,
+ author={Fine, N. J. and Wilf, H. S.}, title={Uniqueness theorems for periodic functions},
+ journal={Proc. Amer. Math. Soc.}, volume={16}, year={1965}, pages={109--114}}
+\end{filecontents*}
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amssymb}
+\usepackage{verbatim, mathtools}
+%\usepackage{xcolor}
+\usepackage[table]{xcolor}
+\usepackage[colorlinks,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Winning probabilities in the generalized Alice HH vs Bob HT game},
+ pdfauthor={Geoffrey R. Grimmett and Hugo Grimmett}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}{Question}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\XX}{\mathbb X}
+\renewcommand{\H}{\text{\textsf H}} %{\mathrm{H}} %{\textcolor{red}{\mathrm{H}}}
+\newcommand{\T}{\text{\textsf T}} % %{\mathrm{T}} %{\textcolor{blue}{\mathrm{T}}}
+\newcommand{\A}{\mathrm{A}}
+\newcommand{\B}{\mathrm{B}}
+\newcommand\q{\quad}
+\newcommand\qq{\qquad}
+\newcommand\sA{\mathcal{A}}
+\newcommand\RR{\Bbb{R}}
+\newcommand\resp{respectively}
+\renewcommand\O{\mathrm{O}}
+\newcommand\ccl{\cellcolor{blue!25}}
+
+\newcommand\OO{\mathrm{O}}
+\newcommand\oo{\infty}
+
+\newcounter{mycount1}\newcounter{mycount2}\newcounter{mycount3}\newcounter{mycount}
+\newenvironment{romlist}{\begin{list}{\rm(\roman{mycount1})}%
+   {\usecounter{mycount1}\labelwidth=1cm\itemsep 0pt}}{\end{list}}
+\newenvironment{romlistp}{\begin{list}{\rm(\roman{mycount1}$'$)}%
+   {\usecounter{mycount1}\labelwidth=1cm\itemsep 0pt}}{\end{list}}
+\newenvironment{numlist}{\begin{list}{\rm\arabic{mycount2}.}%
+   {\usecounter{mycount2}\labelwidth=1cm\itemsep 0pt}}{\end{list}}
+\newenvironment{letlist}{\begin{list}{\rm(\alph{mycount3})}%
+   {\usecounter{mycount3}\labelwidth=1cm\itemsep 0pt}}{\end{list}}
+\newenvironment{Alist}{\begin{list}{\rm\MakeUppercase{\alph{mycount}}.}%
+   {\usecounter{mycount}\labelwidth=1cm\itemsep 0pt}}{\end{list}}
+\newenvironment{problist}{\begin{list}{{\alph{mycount}}}%
+   {\usecounter{mycount}\leftmargin=0pt\itemindent=1cm\labelwidth=1cm\itemsep 0pt}}{\end{list}}
+
+\RequirePackage[colorlinks,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[final]{showkeys}
+\usepackage{breakurl}
+\newcommand{\grg}[1]{{\textcolor{red}
+{[GRG: #1\marginpar{\textcolor{red}{\bf \hfil$\bigstar$}}]}}}
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\pos}{\succ 0}
+\newcommand{\co}[1]{[t^{#1}]}
+% \lean{name} records the theorem of lean/Connected/AliceBob/Paper.lean that a statement is.
+\newcommand{\lean}[1]{\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak\hfill
+ {\normalfont\scriptsize\ttfamily[\detokenize{#1}]}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\allowdisplaybreaks
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+
+\title[Alice/Bob coin-tossing game]{Who wins the generalized\\ Alice/Bob $\H\H$
+\MakeLowercase{vs} $\H\T$ game?}
+\author{Geoffrey R. Grimmett}
+\address{[GRG] Centre for Mathematical Sciences, University of Cambridge, Cambridge CB3 0WB, UK}
+\email{grg@statslab.cam.ac.uk}
+\author{Hugo Grimmett}
+
+\date{25 December 2026}
+\subjclass[2020]{60C05, 05A15}
+\keywords{Coin tossing, Litt's game, overlapping words, generating function, Rouch\'e's theorem}
+
+\begin{document}
+\begin{abstract}
+A fair coin is tossed $n$ times. Alice scores a point whenever the word $w_\A$ appears, and Bob
+scores a point whenever the word $w_\B$ appears, where $w_\A$ and $w_\B$ are distinct words of the
+same length $k\ge2$ in the alphabet $\{\H,\T\}$. The winner is the player with more points. 
+For small $n$ the game is fair, whereas for large $n$ the winner may be identified in terms of certain indices
+associated with the words. The threshold value of $n$ is established rigorously in terms of
+these indices. 
+This verifies a conjecture of Basdevant et al (see C.\ R.\ Math.\ Acad.\ Sci.\ Paris 363 (2025), 977--984). There is an exact formula for the
+difference between the two winning-probabilities. The proofs use generating functions, together
+with a count of certain circular strings. They are entirely analytic, 
+and have been verified formally in Lean.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+The following coin-tossing game enjoyed some prominence on $\XX$ in 2024. A fair coin is tossed $n$ times.
+Alice scores one point at each appearance of two consecutive heads, and Bob scores one point each
+time a head is followed immediately by a tail. The winner is the player who accumulates more
+points. Who is the more likely to win?
+
+This question was posed by Litt \cite{Litt}, and was answered by varying arguments by Ekhad and
+Zeilberger \cite{EZ}, Segert \cite{Segert}, and Grimmett \cite{G}. In a more general version
+of the question, we
+are given two distinct words $w_\A$, $w_\B$, each having $k$ ($\ge2$) letters in the alphabet
+$\{\H,\T\}$. Alice scores at each appearance of $w_\A$, and Bob at each appearance of $w_\B$. This
+game is denoted $w_\A$ vs $w_\B$. The original game is $\H\H$ vs $\H\T$, and in that case Bob is more
+likely than Alice to win when $n\ge3$ (see \cite{G}).
+
+In this more general setting,
+successive appearances of any given word may overlap. For example, $\H\H$ appears twice in $\H\H\H$,
+whereas two appearances of $\H\T$ are always disjoint.
+A word $w$ of length $k$ is said to \emph{overlap} itself at shift $i$, where
+$1\le i<k$, if its last $k-i$ letters, in order, are the same as its first $k-i$ letters.
+This is illustrated in Figure \ref{fig:crossoverlap}.
+Write $\OO(w)$ ($\subseteq\{1,2,\dots,k-1\}$) for the set of such shifts.
+Since the probability of a $k$-length
+word appearing in any string of $k$ coin flips is independent of the choice of word,
+each player scores the same
+number of points on average. However, the points of a player whose word overlaps itself tend to
+arrive in clusters. It turns out that such clusters are a disadvantage for winning,
+and that the ordering of the two winning-probabilities is
+determined by the sets $\OO(w_\A)$ and $\OO(w_\B)$. More precisely, once the probabilities differ, the more likely winner is the player
+whose word has the lesser value of $C_{\frac12}(w,w)$ where
+\begin{equation}\label{eq:g1}
+C_t(w,w) = \sum_{i\in \OO(w)} t^i.
+\end{equation}
+The weight $(\frac12)^i$ is the probability of appending the unique sequence of $i$
+bits that completes the overlapping occurrence, given the first occurrence.
+
+As remarked above, for $\H\H$ vs $\H\T$, Bob has the advantage whenever $n\ge3$.
+In the general game $w_\A$ vs $w_\B$,
+Basdevant, H\'enard, Maurel-Segala, and Singh \cite{BHMS} proved that the two players are equally likely to win
+when $C_{\frac12}(w_\A,w_\A)= C_{\frac12}(w_\B,w_\B)$. When these indices differ, say
+$C_{\frac12}(w_\A,w_\A) > C_{\frac12}(w_\B,w_\B)$,
+they conjectured (i) the value of $n$ ($n_0$, say) at which a strict advantage first occurs, and (ii) that
+\begin{equation*}
+\PP(\text{Alice wins}) <\PP(\text{Bob wins}) <\tfrac12,\qq n\ge n_0,
+\end{equation*}
+where $\PP$ denotes the generic probability measure.
+The purpose of this paper is to prove this conjecture.
+
+By different methods than those used here, Janson, Nica, and Segert
+\cite{JNS} obtained asymptotic formulae for the two winning-probabilities, and
+were thereby able to decide the more likely winner for sufficiently large values of $n$, say $n\ge N(w_\A,w_\B)$.
+Their methods were based around an Edgeworth expansion for Markov
+chains, and, being asymptotic, they did not yield a specific value for $N(w_\A, w_\B)$.
+
+Here is an outline of the contents of this paper.
+The main results are stated in Section \ref{sec:results}.
+Section~\ref{sec:returns} contains an expression for 
+the \lq advantage' of one player over the other
+ in terms of first returns.
+In Sections~\ref{sec:circular}--\ref{sec:logs}, counts of circular strings and bounds on
+overlaps are used 
+to determine the sign of the advantage.  The size of
+the advantage is studied in Section~\ref{sec:half}, and 
+the proof of the upper bound on the winning-probabilities is begun.
+That proof is completed in Section~\ref{sec:half-analytic-proof}.
+In Section~\ref{lean} is a description of the scope of the Lean verification.
+
+\begin{remark}
+During the preparation of this paper, Vaios Laschos posted the paper \cite{L} containing
+the same results in a slightly more general setting than that considered here. 
+His methods are very similar to those of the current paper,
+though one difference is that the proofs presented here are entirely analytic.
+The current work is independent of \cite{L} --- no reference was made to the contents of \cite{L}.
+\end{remark}
+
+
+
+\section{The results}\label{sec:results}
+We introduce the notation needed to state when one player first gains an
+advantage, how large it is and why neither player wins with probability $\frac12$.
+
+\subsection{Notation}\label{ssec:overlap-notation}
+It is convenient to write the words in the alphabet $\sA=\{0,1\}$ where $0$ represents $\H$ and $1$
+represents $\T$. We write $w=w_1w_2\cdots w_k$ for the length-$k$ word whose $i$th entry is $w_i$.
+A \emph{prefix} (\resp, \emph{suffix}) of $w$ is a sub-word of the form
+$w_1w_2\cdots w_r$ (\resp, $w_sw_{s+1}\cdots w_k$).
+A \emph{border} of $w$ is a sub-word that
+is both a prefix and a suffix of $w$; a border is \emph{proper}
+if its length is strictly less than that of $w$.
+We call a word \emph{unbordered} if it has no non-empty proper
+border.
+
+Words with repeated letters are abbreviated in the natural way. 
+For example,  $0111001$ is 
+abbreviated to
+$01^30^21$. A word is said to \emph{alternate} if every pair of consecutive letters is different.
+
+For each integer $n\ge0$, let the $n$ bits be independent and uniformly distributed
+on $\sA$. We write $\PP$ for the resulting probability measure. Let $N_U$ be the number of occurrences of the word
+$U$, where overlapping occurrences are included.
+
+Let $w_{\A}$, $w_{\B}$ be distinct words of
+length $k\ge2$, and define the two \emph{winning-probabilities} and their difference by
+\begin{gather*}
+ W_A(n)=\PP(N_{w_\A}>N_{w_\B}),\quad W_B(n)=\PP(N_{w_\B}>N_{w_\A}),\\
+ \Delta_n=W_B(n)-W_A(n).
+\end{gather*}
+For words $U$, $V$ of length $k$, let
+\begin{equation*}
+C_t(U,V)= \sum_{\substack{1\le i<k:\\ U_{i+1}\cdots U_k = V_1\cdots V_{k-i} }} t^i,
+\qq t\in\RR,
+\end{equation*}
+in sympathy with \eqref{eq:g1}.
+
+Write
+\[
+ a=C_t(w_{\A},w_{\A}),\quad b=C_t(w_{\B},w_{\B}),\quad c=C_t(w_{\A},w_{\B}),\quad d=C_t(w_{\B},w_{\A}),
+\]
+noting that $a$, $b$, $c$, $d$ are polynomials in the variable $t$ with degree not exceeding $k-1$.
+For each such polynomial $p$,
+we may write $p(t)=\sum_i p_it^i$.
+
+\begin{figure}
+\begin{equation*}
+\begin{array}{r c c  c c c c c c c  c c c c  c c c c c c c}
+i: &1&2&3&4&5&6&7\\
+U: &0&1&\ccl 1&\ccl 0&\ccl 1&&&&\\
+V:  &&&\ccl 1&\ccl 0&\ccl 1&1&1&\\
+\end{array}
+\end{equation*}
+\caption{With $U=01101$ and $V=10111$, there is a cross-overlap from 
+$U$ to $V$ at shift $2$. }\label{fig:crossoverlap}
+\end{figure}
+
+For $1\le i<k$, write the first letter of $V$ underneath letter $i+1$ of $U$.
+We say that $U$ \emph{overlaps} $V$ at \emph{shift} $i$ if the last $k-i$ letters
+of $U$ agree with the first $k-i$ letters of $V$. When $U$ and $V$ are distinct,
+we call this a \emph{cross-overlap from $U$ to $V$}. A \emph{forward} cross-overlap is one from
+$w_\A$ to $w_\B$ ($c_i=1$), and a \emph{reverse} cross-overlap is one from
+$w_\B$ to $w_\A$ ($d_i=1$). This is illustrated in Figure \ref{fig:crossoverlap}.
+
+When $U=V$ we speak of a \emph{self-overlap}. Thus $a_i=1$ means that $i$ is a \emph{period} of $\ensuremath{w_{\A}}$, or
+equivalently that $k-i$ is a border length of $\ensuremath{w_{\A}}$. The \emph{index} of a word $U$ is $C_{1/2}(U,U)$.
+The indices of Alice's and Bob's words are therefore $a(\tfrac12)$ and $b(\tfrac12)$.
+
+The \emph{complement} of a binary word is obtained by interchanging $0$ and $1$
+throughout, and its \emph{reversal} by reading the letters in reverse order.
+Complementing both words preserves every match between letters and hence all four
+overlap polynomials. Reversing both words turns a matching suffix and prefix into
+a matching prefix and suffix at the same shift. Thus reversal preserves $a$ and $b$
+and interchanges $c$ and $d$.
+
+Both operations preserve the winning-probabilities. Indeed, applying the same
+operation to the two words and to the sequence of tosses leaves each player's
+score unchanged. In either case the map on sequences of $n$ fair tosses is a
+bijection between equally likely outcomes.
+
+Each coefficient of $a$ and $b$ is either $0$ or $1$, and both polynomials have degree at most $k-1$.
+Consequently, evaluation at $t=\tfrac12$ distinguishes them. For two functions $f$, $g$ we
+write $f \equiv g$ if
+they are identical.
+
+\begin{lemma}\label{index-injective}
+We have $a \equiv b$ if and only if $a(\tfrac12)=b(\tfrac12)$.
+\lean{main}
+\end{lemma}
+
+\begin{proof}
+One implication is immediate. For the other, suppose $a\not\equiv b$ and let $j$ be the least value
+with $a_j\ne b_j$. After interchanging the words if necessary, we may assume that $a_j=1$ and $b_j=0$. Then
+\[
+a(\tfrac12)-b(\tfrac12)
+\ge 2^{-j}-\sum_{i=j+1}^{k-1}2^{-i}=2^{-(k-1)}>0,
+\]
+as required.
+\end{proof}
+
+\subsection{The likelier winner}
+\begin{theorem}\label{main}\mbox{\hfil}
+\begin{letlist}
+\item
+\cite{BHMS}
+If $a\equiv b$,
+then $\Delta_n=0$ for all $n$.
+
+\item
+Suppose $a \not\equiv b$.
+Suppose without loss of generality that $a(\tfrac12)>b(\tfrac12)$,
+and let $j$ be the least subscript with $a_j\ne b_j$.
+%Lemma \ref{index-injective} implies $a_j=1$ and $b_j=0$.
+Set $n_0=k+j$. Then
+\[
+ \Delta_n\begin{cases}
+ =0 &\text{if } n<n_0,\\
+ =2^{-n_0} &\text {if } n=n_0,\\
+ \ge 2^{-n} &\text{if } n\ge n_0.
+ \end{cases}
+\]
+We have $n_0\le 2k-1$, with equality if and only if $j=k-1$.
+\end{letlist}
+\lean{main}
+\end{theorem}
+
+
+The proof of Theorem~\ref{main} occupies Sections~\ref{sec:returns}--\ref{sec:logs}.
+With $j$ as in part (b), the greatest length at which exactly one word has a border
+is $k-j$, and this gives the threshold $2k-(k-j)$ of
+\cite{BHMS}. Since $j\le k-1$, the uniform upper bound on $n_0$ follows. This bound is attained by
+$w_{\A}=01^{k-2}0$, $w_{\B}=01^{k-1}$, since the only proper non-empty border of $w_{\A}$
+has length one, and $w_{\B}$ is unbordered.
+
+\subsection{The larger winning-probability}
+\begin{theorem}\label{half}
+\mbox{}
+\begin{enumerate}
+\item If $a\equiv b$, then $W_A(n)=W_B(n)<\frac12$ for all $n\ge0$.
+\lean{half_a}
+\item If $a(\tfrac12)>b(\tfrac12)$ then, with $n_0$ as in Theorem \ref{main},
+\[
+ W_A(n)
+ \begin{cases} =W_B(n)<\tfrac12 &\text{if } n<n_0,\\
+ <W_B(n)<\tfrac12 &\text{if } n\ge n_0.
+\end{cases}
+\]
+\lean{half_b}
+\end{enumerate}
+When $a(\tfrac12)<b(\tfrac12)$, the conclusion of part (b) applies after interchanging Alice and Bob.
+\end{theorem}
+
+The proof of Theorem~\ref{half} begins in Section~\ref{sec:half} and is completed
+in Section~\ref{sec:half-analytic-proof}.
+
+Since $\PP(N_{w_\A}=N_{w_\B})=1-W_A(n)-W_B(n)$, the inequality $W_B(n)<\frac12$ is equivalent to
+\[
+ \Delta_n<\PP(N_{w_\A}=N_{w_\B}).
+\]
+That is to say, Bob's advantage is always less than the probability of a tie. When the indices differ
+(or, equivalently, $a\not\equiv b$), the bound $\frac12$ cannot
+be improved, since the probability of a tie tends to $0$ as $n\to\infty$ by
+\cite[Thm 1.1]{JNS}. The situation can be different when $a\equiv b$; for $01$ vs $10$ the two scores differ by at most one, and
+there is a tie with probability $\frac12$ for every $n\ge2$. Indeed, the number
+of transitions from $0$ to $1$ less the number from $1$ to $0$ equals the last
+bit minus the first, and these two bits are independent.
+
+\begin{remark}\label{rem:three}
+The player with the advantage wins with probability less than one half. For $00$ vs $01$, we have $W_A(3)=\frac14$ and $W_B(3)=\frac38$, and there is a tie with probability $\frac38$.
+\lean{remark_three}
+\end{remark}
+
+\begin{remark}\label{rem:mono}
+Bob's winning-probability need not increase with the number of tosses. For $010$ vs $011$, we have
+$W_B(7)=\frac{51}{128}$ and $W_B(8)=\frac{50}{128}$.
+\lean{remark_mono}
+\end{remark}
+
+\subsection{The size of the advantage}\label{ssec:2.4}
+Let $s=1-2t$ and $w=t^k$, and define
+\begin{align*}
+ E=1+a+b-c-d,\q &Z=s((1+a)(1+b)-cd)+w(1+E),\\
+ p=\{s(a+ab-cd)+wE\}/Z,\q
+ &q=\{s(b+ab-cd)+wE\}/Z,\\
+ U=pq,\q &H=s/Z+p+q .
+\end{align*}
+
+When $a(\frac12) \ne b(\frac12)$, interchange the players if
+necessary so that their indices satisfy $a(\tfrac12)>b(\tfrac12)$. For the least shift
+$j$ with $a_j\ne b_j$, we have $a_j=1$ and $b_j=0$; set $F=(a-b)/t^j$, a polynomial with
+constant term one.
+
+All expressions in this subsection are expanded as formal power series in $t$ about $t=0$.
+The polynomials $a,b,c,d,E,F$ have rational coefficients. Since $Z(0)=H(0)=1$, the series
+$Z^{-1}$ and $H^{-1}$ are defined by their unique formal power-series inverses. Thus $p,q,U,H^{-1}$
+and $FE/Z^2$ have rational coefficients.
+
+For a formal power series $G(t)=\sum_{r\ge0}g_rt^r$, the notation $[t^r]G(t)$ means its
+coefficient $g_r$, a real number. In the next proposition it is applied to the entire product inside the
+braces, including the finite sum.
+
+\begin{proposition}\label{exact}
+Let $a(\tfrac12)>b(\tfrac12)$. For each integer $m\ge0$,
+\begin{equation}\label{finite}
+ 2^{n_0+m}\Delta_{n_0+m}
+ =[t^m]\left\{
+ \frac{FE}{Z^2}
+ \sum_{r=0}^{\lfloor m/2\rfloor}
+ \binom{2r+1}{r}\frac{U^r}{H^{2r+2}}
+ \right\}.
+\end{equation}
+\lean{exact}
+\end{proposition}
+
+The proof of Proposition~\ref{exact} is given in Section~\ref{sec:returns}.
+There follow some sample calculations of $\Delta_n$.
+The coefficients
+of $F$ up to degree $m$ require those of $a-b$ up to degree $m+j$. All subsequent divisions are by
+series with constant term one, and the remaining operations may therefore be truncated at degree $m$.
+For example, for $00$ vs $01$, we have $a=t$, $b=0$, $c=t$, and $d=0$. The first values are
+\[
+\begin{array}{c|rrrrrr}
+ n&3&4&5&6&7&8\\ \hline
+ 2^n\Delta_n&1&2&3&7&14&24
+\end{array}
+\]
+For $00$ vs $01$ with $100$ tosses, we take $m=97$ in \eqref{finite} to obtain
+\[
+ \Delta_{100}=\frac{35738289179539587978601128016}{2^{100}}
+ =0.02819253915\ldots .
+\]
+Thus Bob wins about $2.819$ percentage points more often than Alice. 
+The two winning-probabilities
+are $0.45764\ldots$ and $0.48583\ldots$, and there is a tie with probability $0.05652\ldots$. The
+accompanying programme \texttt{Advantage.js} evaluates \eqref{finite} by truncated series arithmetic
+with integer coefficients.
+
+For comparison, let $\theta=a(\tfrac12)-b(\tfrac12)$ and $e=E(\tfrac12)$. For fixed
+length-$k$ words with $\theta>0$, the
+asymptotic result is
+\begin{equation}\label{asym}
+ \Delta_n=\frac{2^{k/2}\theta}{2\sqrt{\pi e n}}+\O(n^{-1}).
+\end{equation}
+This follows from \cite[Thm 1.1, (4.19), (4.26)]{JNS}.
+Section~\ref{sec:asymptotic} explains the application of this result and
+shows how the same constant arises from the
+square-root singularity of the signed generating function.
+The exceptional pairs in \cite[Thms 7.1 and 7.2]{JNS} have equal self-overlaps and are excluded
+here. For $00$ vs $01$, the
+leading term is $1/(2\sqrt{\pi n})$.
+
+\subsection{Proof outline}
+
+The proofs use generating functions to keep track of the ways the two words
+can overlap. Theorem~\ref{main} identifies which player is likelier to win
+and gives the first toss at which an advantage can occur. The exact formula
+in Proposition~\ref{exact} comes from counting the runs between successive
+scoring words.
+
+The proof of Theorem~\ref{main} then compares counts of circular strings and
+uses bounds on overlaps. To prove Theorem~\ref{half}, we study a generating
+function whose coefficients measure how far Bob's winning-probability is
+below one half. A square-root identity, an averaging argument and coefficient
+bounds establish the required positivity. For long words the overlap patterns
+fall into four cases. The remaining short cases are checked separately.
+Section~\ref{sec:asymptotic} uses the same square-root identity to explain the
+leading constant in the large-$n$ advantage.
+
+\section{First returns and the signed count}\label{sec:returns}
+We consider the ways in which the game can proceed from one scoring point to the next.
+This leads to an exact formula for the difference between the two winning-probabilities
+and tells us how many tosses are needed before either player can have an advantage.
+
+In a generating function we count strings by length using the variable $t$, so a string of length $m$
+contributes a term $t^m$. For series $f,h$ we write $f\ge h$ if $[t^m]f\ge[t^m]h$
+for every integer $m\ge0$. We shall use the notation introduced at the start of Section \ref{ssec:2.4}.
+
+Let $X,Y\in\{\A,\B\}$, allowing $X=Y$. Suppose the random string up to a certain point has
+suffix $w_X$.
+For $m\ge1$, let $r_{XY}(m)$ count the strings of $m$ further letters for which
+neither target word ($w_\A$ or $w_\B$)
+appears at any of the first $m-1$ new letters, and furthermore $w_Y$ appears at the last.
+The new occurrence of a target word may overlap the original one. Define
+\[
+ R_{XY}(t)=\sum_{m\ge1}r_{XY}(m)t^m,\qquad
+ R=\begin{pmatrix}R_{\A\A}&R_{\A\B}\\R_{\B\A}&R_{\B\B}\end{pmatrix}.
+\]
+The row identifies the player who has just scored and the column identifies the next
+player to score. For example, if $w_\A=00$ and $w_\B=01$, appending $1$ to $00$
+gives $001$, so $[t]R_{\A\B}=1$.
+
+Each entry of $R$ has zero constant term, since a further score requires at least one
+new letter. Thus in each entry of $I+R+R^2+\cdots$, only powers $R^j$ with $j\le m$
+can contribute to the coefficient of $t^m$. Here $I$ is the $2\times2$ identity matrix.
+For $j\ge1$, the $(X,Y)$ entry of $R^j$ counts continuations ending at the $j$th
+subsequent score, with $Y$ scoring then. Indeed, the scoring positions determine uniquely
+where to split the continuation, and matrix multiplication sums over the intervening
+players. The term $I$ counts the empty continuation. Summing over $j$ therefore counts
+all continuations ending in $w_Y$, with any number of intervening scores. Hence
+\[
+ (I-R)^{-1}=\begin{pmatrix}1+a&c\\d&1+b\end{pmatrix}
+ +\frac ws\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+For $1\le m<k$, the final word $w_Y$ determines all $m$ new letters and is possible
+precisely when $w_X$ overlaps $w_Y$ at shift $m$. For $m\ge k$, the first $m-k$ new
+letters are arbitrary and the last $k$ form $w_Y$. This gives the same contribution
+$\sum_{m\ge k}2^{m-k}t^m=w/s$ to each entry.
+Inverting gives $R_{\A\A}=p$, $R_{\B\B}=q$ and $\det(I-R)=s/Z$.
+Put $V=R_{\A\B}R_{\B\A}$. Then $H=1+U-V$. Each of $U=pq$ and $V$ is a product
+of two entries of $R$, so its coefficients are non-negative and its coefficients
+of $t^0$ and $t^1$ are both zero.
+
+\begin{proof}[Proof of Proposition~\ref{exact}]
+Let $M=M(t,u)$ count strings by length, with an additional weight $u^{N_{w_\A}-N_{w_\B}}$. We mark an arbitrary subset of the occurrences, with
+weights $x=u-1$ and $y=u^{-1}-1$ for the occurrences of $\ensuremath{w_{\A}}$ and $\ensuremath{w_{\B}}$ respectively.
+Each marked interval is a block of $k$ tosses spelling one of the two words, and its right endpoint is the position where that occurrence ends. Summation over
+subsets gives the required weight. A cluster is a connected component of overlapping marked
+intervals. Let $L_A$, $L_B$ be the series for clusters that start with the respective marks. Then
+\[
+ L_A=x(w+aL_A+cL_B),\qquad L_B=y(w+dL_A+bL_B).
+\]
+Here, consecutive marks in a cluster overlap. It is enough that each mark be consistent with the next. Indeed, the
+part of the first interval that is covered by a later one is covered also by the second, so that consistency with
+the later marks follows by iteration. On
+decomposing a string into clusters and uncovered single letters, we obtain $M=1/(s-L_A-L_B)$. Let
+$D=(1-ax)(1-by)-cdxy$ and $K=sD-wE(x+y)$. Since $xy=-x-y$,
+\begin{equation}\label{emm}
+ D(L_A+L_B)=wE(x+y),\qquad
+ sM=1+\frac{wE(u+u^{-1}-2)}{K}.
+\end{equation}
+The coefficients of $u$ and $u^{-1}$ in $K$ are $-Zp$ and $-Zq$, and $K=s$ when $u=1$. Therefore,
+$K=Z(H-pu-q/u)$.
+
+We apply the linear functional $u^i\mapsto-\operatorname{sgn}(i)$. On $(u+u^{-1}-2)u^i$ it takes the
+value $1$ at $i=1$, the value $-1$ at $i=-1$, and zero otherwise. Hence, with
+$B(t)=\sum_{n\ge0}2^n\Delta_nt^n$,
+\begin{equation}\label{signed}
+ sB(t)=wE\big([u^1]-[u^{-1}]\big)K^{-1}.
+\end{equation}
+We expand $K^{-1}$ geometrically in $(pu+q/u)/H$. Only the powers $2r+1$ contribute, and they give the
+difference $\binom{2r+1}r(p-q)U^r/(ZH^{2r+2})$ for each $r$. Since $U^r$ has no term of degree less than $2r$, only $2r\le m$ can
+contribute after the factor $t^{k+j}$ has been removed. Using $Z(p-q)=s(a-b)$ gives
+\eqref{finite}. It proves also that $\Delta_n=0$ for $n<n_0$, and that $\Delta_n=0$ for all $n$ if
+$a\equiv b$.
+\end{proof}
+
+\step{A positive factor}
+Let $J$ be the series with constant term $1$ that satisfies $J-1=VJ+UJ(J-1)$. Its successive
+coefficients are uniquely determined and non-negative. We claim that, for $i\ge0$,
+\begin{equation}\label{green}
+ [u^i]K^{-1}=\frac{(pJ)^iJ}{Z(1-UJ^2)},\qquad [u^{-i}]K^{-1}=\frac{(qJ)^iJ}{Z(1-UJ^2)}.
+\end{equation}
+This is seen by multiplication by $K$, which cancels the non-zero powers of $u$ since $HJ=1+UJ^2$, and
+which leaves the coefficient of $u^0$ equal to the constant series $1$ in $t$.
+At each fixed length only finitely many powers of $u$ occur. For
+unequal indices (when $a(\frac12)\ne  b(\frac12)$), 
+\eqref{signed} becomes
+\begin{equation}\label{factor}
+ B(t)=t^{k+j}\frac{FE}{Z^2}\frac{J^2}{1-UJ^2}.
+\end{equation}
+The last factor is non-negative with constant term $1$. 
+It therefore suffices for Theorem \ref{main} to
+prove that $FE/Z^2$ has strictly positive coefficients in every degree, since its constant term is 
+$1$ and the counts are integers.
+
+\section{Circular strings and short words}\label{sec:circular}
+We arrange the tosses in a circle and count the arrangements in which neither word
+appears, even across the join. We use these counts to settle who is more likely to win
+when either one word consists of a single repeated letter or the words have length at most four.
+
+For the remainder of the proof of Theorem \ref{main}, we assume that $a(\tfrac12)>b(\tfrac12)$. Let $G$ be the
+adjacency matrix whose rows and columns are indexed by all binary words of length $k$.
+Its $(X,Y)$ entry is $1$ if deleting the first letter of the word $X$ and appending
+one bit gives the word $Y$, and $0$ otherwise. To obtain $G_0$, delete both the rows
+and the columns indexed by $w_\A$ and $w_\B$. Then
+\begin{equation}\label{det}
+ Z=\det(I-tG_0).
+\end{equation}
+Each entry of $G^k$ is $1$, since the unique sequence of $k$ appended bits leading
+from any initial word to a prescribed final word is the final word itself.
+On the subspace of constant vectors $G$ acts as multiplication by $2$, and
+its action on the quotient is nilpotent, so that $\det(I-tG)=s$. The principal block of $(I-tG)^{-1}$
+indexed by $\ensuremath{w_{\A}}$, $\ensuremath{w_{\B}}$ counts all returns, and has determinant $Z/s$. Block elimination with the
+invertible block $I-tG_0$ gives the assertion.
+
+For a polynomial $P$ with $P(0)=1$, we write $L_m(P)=-m[t^m]\log P$ for $m\ge1$. By factorisation over
+the complex numbers,
+\[
+ L_m(Z)=\operatorname{tr}(G_0^m)=:T_m.
+\]
+By reading the appended bits, we may identify these closed walks with the binary strings of length $m$,
+with a fixed origin, whose periodic repetition avoids both targets. The preceding $k$ bits determine
+each state, even when $m<k$. At least one constant string remains since the indices differ. Therefore,
+$1/Z$ has strictly positive coefficients. Here and below, we use the fact that the exponential of a
+series with non-negative coefficients and positive linear term has strictly positive coefficients in
+every degree. If neither word is constant, then $T_m\ge2$, and the same reasoning applies to
+$(1-t)^2/Z^2$, whose logarithm has coefficients $(2T_m-2)/m$.
+
+\step{Constant words}
+If one of the words is constant, it must be $\ensuremath{w_{\A}}$. Then $F\ge0$. Moreover, $E\ge0$ since $c_i=d_i=1$
+implies $b_i=1$ by the constant ends of $\ensuremath{w_{\B}}$. This settles also the case $k=2$, since the two
+non-constant words of length two have equal indices.
+
+\step{Lengths three and four}
+Write $E_i=[t^i]E$. Suppose that neither word is constant. For $k=3$, $\ensuremath{w_{\A}}$ alternates and $\ensuremath{w_{\B}}$ has different endpoints. Thus
+$F=1$, and at most one cross-overlap occurs at each shift. Since $a_2=1$, we have $E/(1-t)\ge0$. For
+$k=4$, the possible proper periods are two and three, and they cannot coexist. Thus $F=1$ or $F=1-t$. We
+check that $E/(1-t)\ge0$, with one exception. We use reversal and complementation
+as described in Section~\ref{ssec:overlap-notation}.
+\begin{enumerate}
+\item If $\ensuremath{w_{\A}}$ alternates, we may take $\ensuremath{w_{\A}}=0101$ by complementation. If $c_1=1$ then $\ensuremath{w_{\B}}=1011$ and
+$E=1-t+t^2$, and the case $d_1=1$ is similar by reversal and complementation. Assume then that neither direction has an overlap at shift one. Overlaps in both directions at shift two would give $\ensuremath{w_{\B}}=\ensuremath{w_{\A}}$, so that
+$E_2\ge0$. If $c_3=d_3=1$, then $\ensuremath{w_{\B}}$ starts in $1$ and ends in $0$, which forces $c_2=d_2=0$. Thus
+$E_2=1$ offsets $E_3=-2$. Otherwise $E_3\ge-1$.
+\item In the other case, $\ensuremath{w_{\A}}$ has equal endpoints and $\ensuremath{w_{\B}}$ is unbordered, so that $c_3+d_3\le1$. If there is a cross-overlap at shift one, reverse both words if necessary so that
+$c_1=1$. Then $c_2=0$, since consecutive overlaps would force a constant shared triple and the words
+would be reversals of one another. Also $d_2=0$, since otherwise $\ensuremath{w_{\B}}$ has period three. Thus $E_1=-1$,
+$E_2=0$, $E_3\ge0$. If there is no cross-overlap at shift one, the bound $E_2\ge-1$ suffices.
+\item It remains that $c_2=d_2=1$ in the preceding case. We write $w_{\A}=xyvx$, $w_{\B}=vxxy$ with $y\ne v$.
+At shift three a cross-overlap occurs in exactly one direction. By substitution, $F=1$, $E=1-2t^2$, and $Z=(1-t)Q_4$, where
+$Q_4=1-t-t^2-t^4$. Thus
+\[
+ E/Z=1/(1-t)+t/Q_4+t^4/Z .
+\]
+\end{enumerate}
+In the last case we multiply by $1/Z$. In all other cases we multiply the product of $F/(1-t)$ and
+$E/(1-t)$ by $(1-t)^2/Z^2$. In each case, $FE/Z^2$ has strictly positive coefficients.
+
+\section{A Fibonacci bound for cross-overlaps}\label{sec:fib}
+An occurrence of one word may end with the opening letters of the other.
+We show how these overlaps restrict one another and, in some cases, force a word
+to overlap itself. We use the Fibonacci numbers to bound the combined effect of
+these overlaps on the calculation in Section~\ref{sec:logs}.
+
+Henceforth we suppose $k\ge5$, and neither word is constant. Let $Q=1-t-t^2$. The assumption of unequal indices
+matters here. For $w_{\A}=01010$ and $w_{\B}=10101$, the self-overlap polynomials coincide and cross-overlaps occur in both directions at shift one, so that $[t]E/Q=1+0+0-1-1=-1$.
+\begin{lemma}\label{fib}
+For non-constant binary words of length $k\ge5$ with $a(\tfrac12)>b(\tfrac12)$, the coefficients $e_n=[t^n]E/Q$
+are non-negative.
+\lean{fibonacci}
+\end{lemma}
+\begin{proof}
+Let $e_{-1}=0$. Then $e_0=1$, and $e_n=e_{n-1}+e_{n-2}+E_n$ for $n\ge1$. It is enough to consider
+$n\le k-1$. Since $E_n\ge-2$, two consecutive values that are at least two suffice for all later
+terms.
+
+We shall use two observations about the overlaps defined in Section~\ref{ssec:overlap-notation}.
+First, suppose that $c_i=d_h=1$ and $i+h<k$.
+Write $w_\A=x_1\cdots x_k$ and $w_\B=y_1\cdots y_k$. The overlap at shift $i$
+gives $x_{r+i}=y_r$ for $1\le r\le k-i$, and the overlap in the opposite direction
+at shift $h$ gives $y_{r+h}=x_r$ for $1\le r\le k-h$. Thus, for $1\le r\le k-i-h$,
+\[
+ x_{r+i+h}=y_{r+h}=x_r,\qquad y_{r+i+h}=x_{r+i}=y_r.
+\]
+Hence $i+h$ is a period of each word, so that $a_{i+h}=b_{i+h}=1$.
+
+Secondly, if $c_i=c_{i+m}=1$, then the common string at shift
+$i$ has period $m$, by the equality of its prefix and suffix of length $k-i-m$. The same applies to $d$.
+
+\step{A cross-overlap at shift one}
+Suppose that $c_1=1$ or $d_1=1$. By Section~\ref{ssec:overlap-notation}, reversing
+both words interchanges $c$ and $d$ and leaves $E=1+a+b-c-d$ unchanged.
+We may therefore suppose that $c_1=1$. Then $d_1=0$, since otherwise the words alternate and have equal
+indices. Also $c_2=0$, since a constant shared string of length $k-1$ would make the words reversals of
+one another. We write $f_n=[t^n]1/Q$. These numbers start at $1,1$, and the recurrence gives
+$f_n\le f_{n+1}\le2f_n$. For $1\le n<k$, each $d_i=1$ with $i<n$ costs $f_{n-i}$, and supplies two
+self-overlaps at $i+1$ worth $2f_{n-i-1}$. These payments are disjoint, so that
+\[
+ e_n\ge [t^n](1-c)/Q-d_n.
+\]
+If $c_3=0$, we replace $c$ by $t+t^4/(1-t)$ to obtain the lower comparison $(1-t+t^2)/(1-t)$ for the
+quotient, and this is sufficient since $d_1=0$. Otherwise the shared string $S$ of length $k-1$ has
+period two and is non-constant, and hence it alternates. Only odd shifts contribute to $c$. We replace
+$c$ by $t/(1-t^2)$ to obtain $1/(1-t^2)$ for the quotient. For odd $n\le k-2$, the equality $d_n=1$ would
+force the even period $n+1$ in both words. This determines the two exterior letters from $S$, and makes
+both words alternating. For odd $n=k-1$, $S$ is a palindrome, and $d_n=1$ equates the exterior letters,
+so that the words are reversals of one another. Both possibilities are excluded.
+
+\step{No cross-overlap at shift one}
+In this case $e_0=e_1=1$. Suppose that cross-overlaps occur in both directions
+at two consecutive shifts $i$ and $i+1$, so that $c_i=d_i=c_{i+1}=d_{i+1}=1$. Then the
+prefix and suffix of length $k-i$ of each word are constant, with the two letters exchanged in the other
+word. If the constants agree then $E_i=E_{i+1}=0$. Otherwise the runs are disjoint and $k\le2i$. For
+$k=2i$ or $k=2i-1$ there is at most one intervening bit, which must join one of the runs. Both words
+would then be unbordered. Thus cross-overlaps in both directions at consecutive shifts $i$ and $i+1$ with $E_i<0$ require $k\le2i-2$.
+
+\step{No cross-overlap at shift two}
+If $c_2=d_2=0$, then $e_2\ge2$, and $e_3\ge2$ unless $c_3=d_3=1$.
+We need only consider this last case, in which $e_3\ge1$. For
+$k\ge9$ both words have period six, so that a cross-overlap at shift four would give a constant suffix of length
+at least six, and thus a constant word. Hence $e_4\ge3$ and $e_5\ge2$. For $5\le k\le8$ we have $e_4\ge2$,
+since cross-overlaps in both directions at shift four force equal constant ends by the preceding observation. Thus $e_5\ge1$ when
+needed. When $k\ge7$, both words overlap themselves at shift six, giving $e_6\ge3$ and then $e_7\ge2$
+when needed.
+
+\step{Cross-overlaps in both directions at shift two}
+Since $c_2=d_2=1$, both words have period four. For $k\ge6$, a cross-overlap at shift three would give a constant suffix of length at
+least four. A cross-overlap at shift four would give a suffix of period two and length at least four. Period four would then
+give period two throughout that word, and the shared block would give the same for the other. Thus there is no cross-overlap
+at shift three or four, and $e_2,e_3\ge0$, $e_4\ge2$. For $k\ge8$, a cross-overlap at shift five would give a suffix of length at
+least six with periods three and four. In its first six letters, period four identifies the first with
+the fifth and the second with the sixth, and this equates all three residue classes. Hence $e_5\ge2$. For
+$k=6,7$ the weaker bounds $e_5,e_6\ge0$ suffice whenever needed. At $k=5$ cross-overlaps at shift three cannot
+occur in both directions, since the constant end runs would overlap and cover each word. Thus
+$e_3=e_2+e_1+E_3\ge0+1-1=0$, and $E_4\ge0$ by period four.
+
+\step{Cross-overlaps in the same direction at shifts two and three}
+It remains to consider a cross-overlap in just one direction at shift two.
+By reversing both words if necessary, we may take $c_2=1$ and $d_2=0$, so that $e_2\ge1$. If $c_3=1$, we write $\ensuremath{w_{\A}}=xyS$, $\ensuremath{w_{\B}}=Suv$ with
+$S=z^{k-2}$. An overlap $d_i=1$ with $i\le k-4$ gives period $i+2\le k-2$, which forces constancy. At most
+one of $d_{k-2}$, $d_{k-1}$ equals one, since both would give $xy=uv$, a constant pair, and would force
+reversal. We compare with $E_i=-1$ for $2\le i<k$, which gives $e_i=1$ throughout. If $d_{k-3}=0$, one
+extra subtraction in the last two places costs at most one at either place. If $d_{k-3}=1$, period $k-1$
+gives $x=v=z$, and $d_{k-2}=0$ since otherwise $\ensuremath{w_{\B}}$ is constant. The extra subtraction at $k-3$ costs
+$1,1,2$ in the last three places. Both self-overlaps at $k-1$ add two, and this covers even a further
+subtraction there.
+
+\step{A cross-overlap in one direction at shift two and none at shift three}
+We continue with $c_2=1$, $d_2=0$, now with $c_3=d_3=0$. Then $e_3\ge2$. Unless $e_4\ge2$, we have $e_4=1$
+and $c_4=d_4=1$. This suffices at $k=5$. For $k\ge6$, cross-overlaps in both directions at shift five would force $k=6$ by the
+preceding observation applied at shifts four and five. Then the four-letter suffix of $\ensuremath{w_{\A}}$ has period two by
+$c_2=c_4=1$, and ends in equal letters by $c_4=c_5=1$. It is constant, which forces $c_3=1$. Thus
+$e_5\ge2$, and $c_2=d_4=1$ gives period six for $k\ge7$, so that $e_6\ge3$.
+
+\step{Cross-overlaps in opposite directions at shifts two and three}
+Finally, let $c_2=d_3=1$ and $d_2=c_3=0$, so that $e_3\ge1$. For $k\ge8$ both words have period five.
+A forward overlap at shift four would give $c_2=c_4=1$, so that $w_\A$ would have a suffix of length at least six with periods two and five, which is constant by
+comparison of the first and sixth letters. A reverse overlap at shift four would give $d_3=d_4=1$, so that
+$w_\B$ would have a constant suffix of length at least five. In either case period
+five would force the entire word to be constant, contrary to our assumption. Thus $e_4\ge2$, and $e_5\ge3$ by period five.
+
+For $5\le k\le7$, suppose that cross-overlaps occur in both directions at shift four, so that $c_4=d_4=1$. The suffix of $\ensuremath{w_{\A}}$ of length $k-2$, which is also the
+prefix of $\ensuremath{w_{\B}}$, alternates by $c_2=c_4=1$ and $c_3=0$. The suffix of $\ensuremath{w_{\B}}$ of length $k-3$, which is also the
+prefix of $\ensuremath{w_{\A}}$, is constant by $d_3=d_4=1$. For $k=7$ the parts of $\ensuremath{w_{\B}}$ overlap in two letters, which is
+impossible. For $k=6$ they overlap in one, so that the first and sixth letters of $\ensuremath{w_{\B}}$ differ, in
+contradiction of period five. For $k=5$ the words $uuxyx$ and $xyxuu$ are reversals of one another. Thus
+$e_4\ge1$, $e_5\ge2$ by period five, and $e_6\ge1$ whenever these terms are needed.
+\end{proof}
+
+\section{Comparison of logarithms}\label{sec:logs}
+We now combine the count of circular arrangements with the Fibonacci bound.
+This completes the proof that, once the winning-probabilities differ, the player
+whose word has the smaller index is more likely to win for every longer game.
+
+The constant-word case was settled in Section \ref{sec:circular}; throughout this section both words
+are non-constant.
+Let $S$ be the set of positive degrees at which $F$ has coefficient $-1$, and let
+$P=1-\sum_{i\in S}t^i$. Since $j\ge2$, we have $S\subseteq\{1,\ldots,k-3\}$. Now
+\[
+ \frac{FE}{Z^2}=\frac FP\cdot\frac EQ\cdot\frac{PQ}{Z^2}.
+\]
+The first factor is non-negative since $F-P\ge0$ and $1/P\ge0$, and the second is non-negative by Lemma
+\ref{fib}. Both have constant term one. With $\ell_m=L_m(Q)$, it remains to show that
+\begin{equation}\label{goal}
+ 2T_m\ge L_m(P)+\ell_m\quad(m\ge1),
+\end{equation}
+with strict inequality when $m=1$. This is enough since the difference of the two sides is
+$m[t^m]\log(PQ/Z^2)$.
+
+To see how $L_m(P)$ depends on $S$, write
+\[
+ -\log P=\sum_{h\ge1}\frac1h\left(\sum_{i\in S}t^i\right)^h.
+\]
+The coefficient of $t^m$ in the $h$th power counts the ordered $h$-tuples of
+elements of $S$ whose sum is $m$, with repetitions allowed. Thus enlarging $S$
+cannot decrease $L_m(P)$. Taking $S$ to be the set of all positive integers
+gives the upper bound $2^m-1$, since
+$1-\sum_{i\ge1}t^i=(1-2t)/(1-t)$. Logarithmic differentiation gives $\ell_1=1$, $\ell_2=3$, and
+$\ell_{m+2}=\ell_{m+1}+\ell_m$, so that the next four values are $4,7,11,18$.
+
+\subsection{Circular lengths below the word length}
+We call $w_\A$ and $w_\B$ the \emph{forbidden words}, since $T_m$ counts the
+strings of length $m$ whose periodic repetition contains neither word.
+For $m<k$, a forbidden word can occur in the periodic repetition of a string of length $m$ only if $m$
+is a period of the word. It then excludes at most $m$ strings,
+namely the rotations of its first $m$ letters.
+
+\step{One and two}
+We have $2T_1=4>2$. At $m=2$, $T_2=4$ unless a word alternates. In that case the word must be $\ensuremath{w_{\A}}$, and
+$j=2$. Since $w_\A$ has period four, we have $[t^2]F=a_4-b_4=1-b_4\ge0$,
+so $2\notin S$. Thus $L_2(P)\le1$ and $2T_2\ge4$. If no word
+alternates, then $L_2(P)+\ell_2\le3+3<8=2T_2$.
+
+\step{Three}
+If neither word has period three, then $T_3=8$. If exactly one does, then $T_3\ge5$. Either $\ensuremath{w_{\A}}$ alternates
+and $2\notin S$ as above, or $w_\A$ has period three and $j=3$.
+In the latter case $3\notin S$, since $w_\A$ has period six if $k>6$,
+while $F$ has degree less than three if $k\le6$.
+In either case the logarithm expansion gives $L_3(P)\le4$. If both
+words have period three, every self-overlap of length at least two requires a shift divisible by three,
+since two consecutive comparisons at any other shift equate all three residue classes. Thus only the last
+shift can differ, so that $F=1$ and $L_3(P)=0$. Both constant strings remain.
+
+\step{Four}
+If $\ensuremath{w_{\A}}$ alternates, it excludes two rotations and the other word excludes at most four, so that
+$T_4\ge10$. Since $2\notin S$, only elements of $S$ belonging to $\{1,3,4\}$
+can contribute to the coefficient of $t^4$ in $-\log P$. Including all three gives
+$L_4(P)\le9$. If at most one word has period four, then $T_4\ge12$, and $15+7\le24$ suffices. Otherwise
+both words have period four and neither alternates. Their four-bit blocks have no non-trivial cyclic
+symmetry. Self-overlaps of length at least four thus occur exactly at multiples of four. Hence $j\ge k-3$,
+$S\subseteq\{1,2\}$, $L_4(P)\le7$, and $T_4\ge8$.
+
+\step{Five and above}
+For $5\le m<k$, we have $T_m\ge2^m-2m$. Also $\ell_m\le2^m-4m$ by induction from $\ell_5=11$, using
+$\ell_{m+1}\le2\ell_m$ and $4(m+1)\le8m$. This proves \eqref{goal} for $m<k$.
+
+\subsection{Longer circles}
+Let $A_n$ be the number of linear strings of length $n$ that avoid both words. For $n<k$ we have
+$A_n=2^n$, and for $n\ge k$,
+\[
+ A_n\ge2A_{n-1}-2A_{n-k}.
+\]
+This holds since a failed extension ends with a forbidden word, and begins with an avoiding prefix of
+length $n-k$. 
+Here, an \emph{avoiding} prefix is a prefix containing no occurrence of either target word.
+If $1<\lambda<2$ and $(2-\lambda)\lambda^{k-1}\ge2$, it follows by induction that
+$A_n\ge\lambda A_{n-1}$, since $A_{n-1}\ge\lambda^{k-1}A_{n-k}$ at the induction step. Consider the $A_m$
+strings of length $m\ge k$ which avoid both targets linearly. If a forbidden occurrence crosses the join,
+there remains a contiguous linear block of length $m-k$, which therefore avoids both targets. For a fixed
+target and starting position, this block determines the whole string. There are $k-1$ possible starting
+positions across the join. Thus, provided that $\lambda^k\ge2(k-1)$,
+\begin{equation}\label{avoid}
+ T_m\ge A_m-2(k-1)A_{m-k}
+ \ge \lambda^m-2(k-1)\lambda^{m-k},
+\end{equation}
+where we use $A_{m-k}\le A_m/\lambda^k$ before $A_m\ge\lambda^m$.
+
+\step{Length five}
+We take $\lambda=9/5$, which satisfies both conditions. Here $L_m(P)\le\ell_m$. At $m=5$ at most ten
+strings are forbidden, so that $T_5\ge22$. At $m=6$ the last bound in \eqref{avoid} exceeds $18=\ell_6$. It
+grows by a factor $9/5$ at each step, whereas $\ell_{m+1}/\ell_m\le5/3$ for $m\ge5$. The last holds since
+$\ell_6/\ell_5=18/11$, and the map $x\mapsto1+1/x$ preserves the interval $[3/2,5/3]$.
+
+\step{Lengths at least six}
+Let $\lambda=2-8/2^k\ge15/8$. Bernoulli's inequality gives
+\[
+ (2-\lambda)\lambda^{k-1}
+ =4(1-4/2^k)^{k-1}\ge4(1-4(k-1)/2^k)>2,
+\]
+since $(k-1)/2^k$ is decreasing. Also $(15/8)^k\ge2(k-1)$ by induction.
+
+Let $r=k-3$. We claim that $L_m(P)\le\lambda^m+r-1$. To see this, we enlarge $S$ to $\{1,2,\ldots,r\}$. The
+reciprocal roots of the resulting polynomial are the roots of $f(X)=X^r-X^{r-1}-\cdots-1$, and
+\[
+ (X-1)f(X)=X^r(X-2)+1.
+\]
+For $R>1$ sufficiently close to one we have $R^r(2-R)>1$, since the derivative at one is $r-1>0$. On the
+circle $|X|=R<2$, the modulus of $X^r(X-2)$ therefore exceeds one. By Rouch\'e's theorem, the product has
+exactly $r$ roots inside this circle, counted with multiplicity. We remove the root one and let $R$
+decrease to one, to find that $f$ has $r-1$ roots of modulus at most one. The remaining root lies in
+$(1,\lambda)$ since $f(1)<0$ and $(2-\lambda)\lambda^r=(1-4/2^k)^r<1$. The claim
+follows by summing the $m$th powers.
+
+Finally, we claim that
+\[
+ \ell_m+(5k-8)\lambda^{m-k}\le\lambda^m\qquad(m\ge k\ge6).
+\]
+For $m=k=6$, this holds since $\ell_6+22=40<(15/8)^6$. Each of $\ell_k$ and $5k-8$ grows by a factor at most
+$5/3$, and this gives the bound with $(15/8)^k$ for $m=k$. For larger $m$ we use the same ratio bound for
+$\ell_m$. Since $\lambda^{m-k}\ge1$, we obtain
+\[
+ L_m(P)+\ell_m\le\lambda^m+k-4+\ell_m
+ \le 2\lambda^m-4(k-1)\lambda^{m-k}\le2T_m.
+\]
+This proves \eqref{goal}. By exponentiation, $PQ/Z^2$ is strictly positive in every degree, and hence so
+is $FE/Z^2$. Theorem \ref{main} now follows by \eqref{factor}.
+
+\section{The larger winning-probability}\label{sec:half}
+We prove that each player wins with probability strictly less than $\frac12$
+when the indices are equal, when one word consists of a single repeated letter,
+and when the words are sufficiently long. We also explain how the generating
+function of the advantage gives the same constant as the probability estimate
+in Section~\ref{ssec:2.4}. Section~\ref{sec:half-analytic-proof} deals with the
+remaining word pairs.
+
+We begin the proof of Theorem \ref{half}. Suppose first that
+$a\equiv b$. By Theorem \ref{main},
+$W_A(n)=W_B(n)$, and it suffices that a tie has strictly positive probability.
+If one of the two constant strings
+of length $n$ contains neither $\ensuremath{w_{\A}}$ nor $\ensuremath{w_{\B}}$, it gives a tie. Otherwise $\ensuremath{w_{\A}}$ and $\ensuremath{w_{\B}}$ are the two constant
+words, and an alternating string gives a tie since $k\ge2$. This proves part (a).
+
+We assume henceforth that $a(\tfrac12)>b(\tfrac12)$. In the light of Theorem \ref{main}, it is enough to prove that
+$W_B(n)<\frac12$ for $n\ge0$. Let
+\[
+ Y_n=2^n(1-2W_B(n)),\qquad Y(t)=\sum_{n\ge0}Y_nt^n.
+\]
+Thus $Y_n$ is the number of strings of length $n$ with $N_{w_\A}\ge N_{w_\B}$, less the number with $N_{w_\A}<N_{w_\B}$. We
+need to show that $Y_n>0$ for all $n$.
+
+\subsection{A square root}
+Let
+\[
+ \kappa=1-a+b,\qquad \xi=a+ab-cd,
+\]
+and let $\rho$ be the unique series with constant term one that satisfies
+\begin{equation}\label{rho}
+ \rho^2=(1+a+b)^2-4cd+\frac{4wE}s=\kappa^2+4\xi+\frac{4wE}s.
+\end{equation}
+We write $g=1/(s\rho)$.
+\begin{lemma}\label{root}
+We have that $Zg\ge0$, and
+\begin{align}
+ Y&=\frac1s\left(1-\frac{4wE}{s\rho(\rho+\kappa)}\right),\label{Yone}\\
+ ZpY&=\xi+wE\kappa g.\label{Ytwo}
+\end{align}
+\lean{root}
+\end{lemma}
+\begin{proof}
+Let $g_0=[u^0]K^{-1}$. This is a series in $t$ whose coefficient of $t^n$ is
+$[t^nu^0]K^{-1}$. By \eqref{green}, $Zg_0=J/(1-UJ^2)$, and this is non-negative since $J\ge0$ and
+$U\ge0$. We shall see that $g_0=g$. The number of strings of length $n$ with $N_{w_\A}-N_{w_\B}=i$ is $[t^nu^i]M$. We sum \eqref{emm} over the negative powers
+of $u$. The sum of the second differences telescopes, and we obtain by \eqref{green} that
+\begin{equation}\label{bobwins}
+ \sum_{n\ge0}2^nW_B(n)t^n=\frac{wE}s\left([u^0]-[u^{-1}]\right)K^{-1}=\frac{wE}s\,(1-qJ)g_0.
+\end{equation}
+
+Let $\phi=1/(1-pJ)$ and $\psi=1/(1-qJ)$. Since $HJ=1+UJ^2$,
+\[
+ K=Z(H-pu-q/u)=\frac ZJ(1-pJu)(1-qJ/u).
+\]
+We set $u=1$ to obtain $s=Z/(J\phi\psi)$. Therefore,
+\[
+ Zp=\frac{Z}{J}\cdot\frac{\phi-1}{\phi}=s\psi(\phi-1),\qquad Zq=s\phi(\psi-1).
+\]
+The difference is $s(\phi-\psi)=Z(p-q)=s(a-b)$, whence $\phi=\psi+a-b=\psi+1-\kappa$. Since
+$Zp=s\xi+wE$, it follows that
+\begin{equation}\label{quad}
+ \psi(\psi-\kappa)=\xi+\frac{wE}s .
+\end{equation}
+Hence $(2\psi-\kappa)^2=\rho^2$, and so $\rho=2\psi-\kappa$ since each side has constant term one. Next,
+\[
+ g_0=\frac{J}{Z(1-pJ\cdot qJ)}=\frac1{s\phi\psi(1-pJ\cdot qJ)}=\frac1{s(\phi+\psi-1)}=\frac1{s\rho}=g.
+\]
+By \eqref{bobwins}, $Y=s^{-1}-2wEg/(s\psi)$, and \eqref{Yone} follows since $2\psi=\rho+\kappa$. Finally,
+$Zp=s\psi(\psi-\kappa)$ by \eqref{quad}, and therefore
+\[
+ ZpY=\psi(\psi-\kappa)-2wE(\psi-\kappa)g=\xi+\frac{wE}s-2wE(\psi-\kappa)g.
+\]
+Since $s^{-1}=\rho g=(2\psi-\kappa)g$, the right side equals $\xi+wE\kappa g$.
+\end{proof}
+
+\subsection{Asymptotics of the signed generating function}\label{sec:asymptotic}
+We show how the constant in \eqref{asym} arises from the generating
+function $B(t)=\sum_{n\ge0}2^n\Delta_nt^n$. We first work with formal
+series. We shall evaluate only polynomials and $B$ itself, so no assertion
+about the convergence of an auxiliary series is needed.
+
+\step{Positivity at the endpoint}
+Put $t_0=\frac12$, $w_0=2^{-k}$, $\theta=a(t_0)-b(t_0)>0$ and $e=E(t_0)$.
+We claim that $e>0$. If one word is constant, Section~\ref{sec:circular}
+gives $E\ge0$ coefficientwise and $E(0)=1$. For two non-constant words of length at least five,
+Lemma~\ref{fib} gives $f=E/(1-t-t^2)\ge0$. Write
+$S_m=\sum_{i=0}^{m-1}2^{-i}[t^i]f$. Since $\deg E<k$ and $f(0)=1$,
+\[
+ e=S_k-\tfrac12 S_{k-1}-\tfrac14 S_{k-2}
+ \ge\tfrac14 S_k\ge\tfrac14.
+\]
+For $2\le k\le4$ the same strict positivity follows from the short-word
+cases in Section~\ref{sec:circular}. Indeed, non-negative partial sums
+of the coefficients of $E$, starting with $1$, give $E(\frac12)>0$ by
+summation by parts. In the exceptional case $E=1-2t^2$, so $e=\frac12$.
+
+\step{An identity involving only polynomials and the signed series}
+Write
+\[
+ P=Zp=s\xi+wE,\quad Q=Zq=s(b+ab-cd)+wE,\quad
+ \mathcal U=wE,\quad D=a-b.
+\]
+Let $L_0=s+P+Q$, $T=s\rho$ and $F_0=s(s\kappa^2+4P)$.
+By \eqref{rho} we have $T^2=F_0$. The identities in the proof of
+Lemma~\ref{root} give $2s\phi\psi=L_0+T$. By \eqref{bobwins} and the
+corresponding identity for Alice,
+\[
+ s\phi\psi B=\mathcal U g(\phi-\psi)=\mathcal U gD.
+\]
+Multiplying by $2T$ and using $Tg=1$ gives
+$(L_0T+F_0)B=2\mathcal U D$. Squaring after rearrangement yields
+\begin{equation}\label{B-root}
+ (2\mathcal U D-F_0 B)^2=(L_0 B)^2 F_0 .
+\end{equation}
+This holds numerically for $0\le t<t_0$, since $|\Delta_n|\le1$ ensures
+absolute convergence and hence justifies the products of series.
+
+\step{Choice of sign}
+Put $x=\sqrt{1-2t}$, so that $t=(1-x^2)/2$. Regard the polynomials
+above as functions of $x$ by this substitution. At $x=0$ we have
+$P=Q=\mathcal U=w_0e>0$ and $D=\theta>0$. Hence
+$R(x)=\sqrt{x^2\kappa^2+4P}$ is positive near zero, and $F_0=x^2 R(x)^2$.
+For sufficiently small $x>0$ we have $L_0>xR(x)$ and $\mathcal U D>0$.
+Moreover, $B(t)\ge0$ by Theorem~\ref{main}. The negative sign in
+$2\mathcal U D-F_0 B=\pm L_0 BxR(x)$ would imply
+$2\mathcal U D=xR(x)(xR(x)-L_0)B\le0$. Thus
+\[
+ xB((1-x^2)/2)=\mathcal H(x),\qquad
+ \mathcal H(x)=\frac{2\mathcal U D}{(L_0+xR(x))R(x)}.
+\]
+The denominator is non-zero near zero, and $\mathcal H$ is differentiable
+at zero with $\mathcal H(0)=\theta/(2\sqrt{w_0e})$. Since
+$(\mathcal H(x)-\mathcal H(0))/x$ tends to $\mathcal H'(0)$, we obtain
+\[
+ B(t)=\frac{\theta}{2\sqrt{w_0e}}(1-2t)^{-1/2}+\O(1)
+ \quad\text{as }t\uparrow t_0.
+\]
+
+\step{Comparison with the coefficient asymptotic}
+By the binomial theorem,
+\[
+ [t^n](1-2t)^{-1/2}=2^{-n}\binom{2n}{n}.
+\]
+To find the asymptotic value, write $\mathcal W_n$ for the Wallis product
+\[
+ \mathcal W_n=\prod_{j=1}^n\frac{(2j)^2}{(2j-1)(2j+1)}.
+\]
+Cancelling factors gives
+$\mathcal W_n(2n+1)\{4^{-n}\binom{2n}{n}\}^2=1$.
+Since $\mathcal W_n\to\pi/2$, the coefficient above is asymptotic to
+$2^n/\sqrt{\pi n}$. Thus the singular term contributes the leading
+term in \eqref{asym} after division by $2^n$.
+
+A bounded remainder on the real interval need not have small coefficients.
+For example, the coefficient of degree $n$ in $1/(1+2t)$ is $(-2)^n$.
+For the full estimate we use \cite[Theorem~1.1, (1.5), (1.6) and (4.19)]{JNS}.
+Here the letters are independent and uniform, and the two words are distinct
+and of equal length. The exclusions in that theorem concern words of length
+one or a particular pair of reversed words. Reversal preserves every
+self-overlap, so neither exclusion applies. The
+variance parameter in that theorem is $\sigma^2=2w_0e$. The two estimates are
+\begin{align*}
+ W_A(n)&=\frac12+\frac{-\theta-1}{2\sqrt{2\pi\sigma^2 n}}+\O(n^{-1}),\\
+ W_B(n)&=\frac12+\frac{\theta-1}{2\sqrt{2\pi\sigma^2 n}}+\O(n^{-1}).
+\end{align*}
+Subtracting the first from the second gives
+$\Delta_n=\theta/(2\sqrt{\pi w_0 e n})+\O(n^{-1})$, as in \eqref{asym}.
+
+\subsection{Constant words}
+Suppose that one of the words is constant. As in Section \ref{sec:circular}, that word is $\ensuremath{w_{\A}}$, and we may
+take $w_\A=0^k$ by complementing both words if necessary
+(see Section~\ref{ssec:overlap-notation}). The word $\ensuremath{w_{\B}}$ is not constant, since the two constant words have equal
+indices. Let $i$ be the number of zeros that precede the first $1$ of $\ensuremath{w_{\B}}$, and $i'$ the number that follow
+its last $1$. Then
+\[
+ a=\sum_{l=1}^{k-1}t^{k-l},\qquad c=\sum_{l=1}^{i}t^{k-l},\qquad d=\sum_{l=1}^{i'}t^{k-l}.
+\]
+\begin{lemma}\label{const}
+Let $\ensuremath{w_{\A}}=0^k$, and let $\ensuremath{w_{\B}}$ be non-constant.
+\begin{enumerate}
+\item We have that $\xi\ge0$, $E\ge0$, and $\kappa g\ge0$.
+\lean{constant_a}
+\item The series $t/(Zp)$ has strictly positive coefficients in every degree.
+\lean{constant_b}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) It was noted in Section \ref{sec:circular} that $E\ge0$. For $1\le l\le\min\{i,i'\}$, the word $0^l$ is a
+border of $w_\B$, so that $b\ge\sum_{l=1}^{\min\{i,i'\}}t^{k-l}$. Since $\max\{i,i'\}\le k-1$, we have
+\[
+ ab\ge\sum_{l=1}^{\min\{i,i'\}}\ \sum_{l'=1}^{\max\{i,i'\}}t^{2k-l-l'}=cd,
+\]
+and hence $\xi\ge0$.
+
+Let $h=a-b+2tb$. Then $h\ge0$, since $a_n=1$ for $1\le n<k$. Since
+$1-a=(s+w)/(1-t)$ and $1+a=(1-w)/(1-t)$, we have $s(1+a)+2w=1-a$, and therefore
+\[
+ s(1+a+b)+2w=1-a+sb=1-h.
+\]
+We multiply \eqref{rho} by $s^2$ and complete the square to obtain
+\[
+ s^2\rho^2=(1-h)^2-4\gamma\gamma',\qquad \gamma=w+sc,\quad \gamma'=w+sd.
+\]
+By Lemma \ref{root},
+\begin{equation}\label{kg}
+ \kappa g=\frac\kappa{1-h}\left(1-\frac{4\gamma\gamma'}{(1-h)^2}\right)^{-\tfrac12}.
+\end{equation}
+Now $\kappa=1-h+2tb$, so that $\kappa/(1-h)=1+2tb/(1-h)\ge0$. The binomial series for $(1-X)^{-\tfrac12}$ has
+non-negative coefficients, and it is therefore enough that $\gamma/(1-h)$ and $\gamma'/(1-h)$ are
+non-negative. We have
+\[
+ \gamma=t^{k-i}\left(1-\sum_{r=1}^i t^r\right),\qquad
+ \frac{\gamma}{1-h}=t^{k-i}\left(1+\frac{h-\sum_{r=1}^i t^r}{1-h}\right).
+\]
+Let $1\le n\le i$. The word $\ensuremath{w_{\B}}$ has the letter $1$ in place $i+1$ and the letter $0$ in place $i+1-n$, so
+that $n$ is not a period of $\ensuremath{w_{\B}}$. Hence $b_n=0$ and $h_n\ge a_n=1$. This proves that $\gamma/(1-h)\ge0$, and
+the statement for $\gamma'$ follows by reversal.
+
+(b) Let $\ensuremath{w_{\A}}'=10^{k-1}$. We shall prove that
+\begin{equation}\label{border}
+ Zp=t\det(I-tG_1),
+\end{equation}
+where $G_1$ is obtained from $G$ in Section \ref{sec:circular} by deleting the rows and
+columns indexed by the distinct words in $\{w_\A,w_\A',w_\B\}$. If $w_\A'=w_\B$,
+only two rows and two columns are deleted. Let $\Gamma$ be obtained from $I-tG$ by
+deleting just the row and column indexed by $w_\B$. The argument for \eqref{det},
+applied to the single word $\ensuremath{w_{\B}}$, gives $\det\Gamma=s(1+b)+w$, and hence
+\[
+ Z-\det\Gamma=s(a+ab-cd)+wE=Zp.
+\]
+The states that lead to $\ensuremath{w_{\A}}$ are $\ensuremath{w_{\A}}$ and $\ensuremath{w_{\A}}'$. Thus the column of $\Gamma$ indexed by $\ensuremath{w_{\A}}$ is
+$e_{w_\A}-t(e_{w_\A}+e_{\ensuremath{w_{\A}}'})$, where $e_X$ is the unit vector at $X$, and where $e_{\ensuremath{w_{\A}}'}$ is omitted if $\ensuremath{w_{\A}}'=\ensuremath{w_{\B}}$. The
+determinant is linear in this column, and its value is $Z$ when the column is replaced by $e_{w_\A}$.
+Therefore, $Zp=t\det\Gamma'$, where $\Gamma'$ is obtained from $\Gamma$ by the replacement of this column by $e_{w_\A}+e_{\ensuremath{w_{\A}}'}$. If
+$\ensuremath{w_{\A}}'=\ensuremath{w_{\B}}$ then the column is $e_{w_\A}$, and \eqref{border} follows. Otherwise, $\ensuremath{w_{\A}}$ and $\ensuremath{w_{\A}}'$ have identical rows in $G$,
+which remain identical after deletion of the column for $w_\B$. Thus the rows of $\Gamma'$ indexed by $\ensuremath{w_{\A}}$ and $\ensuremath{w_{\A}}'$ differ only in that the latter
+has an additional entry $1$ on the diagonal. We subtract the first of these rows from the second, and
+expand the determinant along the resulting row. This removes $\ensuremath{w_{\A}}'$, after which the column indexed by $\ensuremath{w_{\A}}$
+is $e_{w_\A}$, and we may remove $\ensuremath{w_{\A}}$ also. This proves \eqref{border}.
+
+As in Section \ref{sec:circular}, for each $m\ge1$ the coefficient of $t^m$ in
+$\log(t/(Zp))$ is $\operatorname{tr}(G_1^m)/m$. The trace counts closed walks of
+length $m$ with a specified starting vertex. At least one such walk starts at $1^k$
+and stays there for all $m$ steps. The claim follows by exponentiation.
+\end{proof}
+
+By \eqref{Ytwo},
+\[
+ Y=t^{-1}(\xi+wE\kappa g)\cdot\frac t{Zp}.
+\]
+By Lemma \ref{const}(a), the first factor on the right is a series with non-negative coefficients, and its
+constant term is one since $a_1=1$. By Lemma \ref{const}(b), $Y_n>0$ for all $n$. This proves Theorem
+\ref{half} when one of the words is constant.
+
+\subsection{An average of rational functions}
+Suppose now that neither word is constant, so that $k\ge3$. For $0\le y\le4$, let
+\begin{equation}\label{vy}
+ N_y=\kappa^2+y\xi,\qquad v_y=\frac{N_y}{s\kappa^2+yZp}=\frac{N_y}{sN_y+ywE},
+\end{equation}
+where the two expressions for $v_y$ agree since $Zp=s\xi+wE$. These are series in $t$ whose coefficients
+are polynomials in $y$.
+\begin{lemma}\label{average}
+\mbox{}
+\begin{enumerate}
+\item For $n\ge0$,
+\[
+ Y_n=\frac1\pi\int_0^\pi [t^n]\,v_{4\sin^2\theta}\,d\theta .
+\]
+\lean{average_a}
+\item If $[t^n]v_y>0$ for $0\le y\le4$ and $n\ge0$, then $W_B(n)<\frac12$ for $n\ge0$.
+\lean{average_b}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a polynomial $f$ in $y$, let $\Phi(f)$ be the average of $f(4\sin^2\theta)$ over $\theta\in[0,\pi]$. Then
+$\Phi(y^r)=\binom{2r}r$. We extend $\Phi$ to series in $t$, coefficient by coefficient. Let
+$x_y=1/(s\kappa^2+yZp)$. Since $Zp$ has constant term zero, we may expand in powers of $y$. For a series $z$ with
+constant term zero, we write $\sigma=(1-4z)^{\frac12}$ for the root with constant term one, so that
+\[
+ \sum_{l\ge0}\binom{2l}lz^l=\frac1\sigma,\qquad \sum_{l\ge0}\binom{2l+2}{l+1}z^l=\frac4{\sigma(1+\sigma)} .
+\]
+The second identity follows from the first since $4z=(1-\sigma)(1+\sigma)$. We set $z=-Zp/(s\kappa^2)$. By \eqref{rho},
+$s\rho^2=s\kappa^2+4Zp$, whence $\sigma=\rho/\kappa$ and
+\[
+ \Phi(x_y)=\frac1{s\kappa^2}\cdot\frac{\kappa}{\rho}=\frac g\kappa,\qquad
+ \Phi(yx_y)=\frac4{s\rho(\rho+\kappa)} .
+\]
+By \eqref{Yone}, with $wE=Zp-s\xi$ and $4Zp=s(\rho-\kappa)(\rho+\kappa)$,
+\begin{align*}
+ Y&=\frac1s\left(1-\frac{\rho-\kappa}\rho+\frac{4\xi}{\rho(\rho+\kappa)}\right)
+ =\kappa g+\frac{4\xi}{s\rho(\rho+\kappa)}\\
+ &=\kappa^2\Phi(x_y)+\xi\Phi(yx_y)=\Phi(v_y).
+\end{align*}
+This proves (a). Part (b) follows, since $Y_n=2^n(1-2W_B(n))$ and $[t^n]v_y$ is a polynomial in $y$.
+\end{proof}
+
+\subsection{Long words}
+Let $\tau=\frac{27}{50}$. For a series $f$ in $t$ with complex coefficients we write
+$\|f\|=\sum_{n\ge0}|[t^n]f|\tau^n$, allowing the value $+\infty$.
+For series of finite norm, the triangle inequality and the formula for
+coefficients of a product give $\|f+f'\|\le\|f\|+\|f'\|$ and
+$\|ff'\|\le\|f\|\,\|f'\|$. If in addition $f$ has
+constant term zero and $\|f\|<1$, then $\|1/(1-f)\|\le1/(1-\|f\|)$.
+\begin{lemma}\label{growth}
+Let $0\le y\le4$. For $y>0$ suppose that $y\tau^{k-1}\|E/N_y\|\le2-1/\tau$. Then $[t^n]v_y>0$ for all $n\ge0$.
+\lean{growth}
+\end{lemma}
+\begin{proof}
+For $y=0$ we have $v_y=1/s$ and the conclusion is immediate.
+Fix $y>0$. We write $V_n=[t^n]v_y$ and $H_y=E/N_y$. By \eqref{vy}, $sv_y=1-ywH_yv_y$, so that $V_0=1$ and, for $n\ge1$,
+\[
+ V_n=2V_{n-1}-y\sum_{l\ge0}([t^l]H_y)\,V_{n-k-l},
+\]
+where $V_i=0$ for $i<0$. We claim that $V_n\ge\tau^{-1}V_{n-1}>0$ for $n\ge1$. If this holds for smaller values
+of $n$, then $0\le V_{n-k-l}\le\tau^{k-1+l}V_{n-1}$, and hence
+$V_n\ge(2-y\tau^{k-1}\|H_y\|)V_{n-1}\ge\tau^{-1}V_{n-1}$.
+\end{proof}
+
+In order to bound $\|1/N_y\|$, let $y=4\sin^2\theta$ and $\zeta=e^{2\mathrm i\theta}$. Since
+$y=2-\zeta-\zeta^{-1}$ and $\kappa=1+b-a$, we have
+\[
+ N_y=(1+b-\zeta a)(1+b-\zeta^{-1}a)-ycd .
+\]
+If $\|a\|+\|b\|<1$, the inverse of each of the two factors has norm at most $1/(1-\|a\|-\|b\|)$, and therefore
+\begin{equation}\label{inverse}
+ \left\|\frac1{N_y}\right\|\le\frac1{(1-\|a\|-\|b\|)^2-4\|c\|\,\|d\|}
+\end{equation}
+whenever the denominator is strictly positive. By Lemma \ref{growth}, the coefficients of $v_y$ are strictly
+positive for $0\le y\le4$ provided $\|a\|+\|b\|<1$, the denominator in
+\eqref{inverse} is strictly positive, and
+\begin{equation}\label{enough}
+ \frac{4\tau^{k-1}(1+\|a\|+\|b\|+\|c\|+\|d\|)}{(1-\|a\|-\|b\|)^2-4\|c\|\,\|d\|}\le2-\frac1\tau=\frac4{27} .
+\end{equation}
+
+We assume in the rest of this subsection that neither word is constant, and that either $k\ge12$, or $k\ge10$
+and $\ensuremath{w_{\A}}$ does not alternate. By Lemma \ref{average} it suffices to prove \eqref{enough}, or the hypothesis of
+Lemma \ref{growth}.
+
+\step{Self-overlaps}
+We have $a_1=b_1=0$. If $\ensuremath{w_{\B}}$ alternates then $b_2=1$, whence $a_2=1$ since the first shift at which $a$ and $b$ differ
+is in favour of $\ensuremath{w_{\A}}$. Then $\ensuremath{w_{\A}}$ alternates also, and $a\equiv b$, a contradiction. Hence $\ensuremath{w_{\B}}$ does not alternate. Let $v$ be
+the self-overlap polynomial of a word of length $k\ge10$ that is neither constant nor alternating. By the
+theorem of Fine and Wilf \cite{FW}, a word with periods $m$ and $n$, whose highest common factor $l$
+satisfies $m+n-l\le k$, has period $l$. If $v_3=1$ then $v_4=v_5=v_7=0$, and if $v_3=0$, $v_4=1$ then $v_5=v_6=0$.
+If $v_3=v_4=0$ then $\|v\|\le\tau^5/(1-\tau)<0.0999$. Therefore,
+\begin{equation}\label{selfnorm}
+ \|v\|\le\begin{cases}\tau^3+\tau^6+\tau^8/(1-\tau)<0.1980&\text{in general},\\
+ \tau^4+\tau^7/(1-\tau)<0.1142&\text{if }v_3=0.\end{cases}
+\end{equation}
+If $\ensuremath{w_{\A}}$ alternates and $k\ge12$, then $\|a\|\le\tau^2+\tau^4+\tau^6+\tau^8+\tau^{10}/(1-\tau)<0.4133$.
+
+\step{Cross-overlaps}
+Let $i$, $h$ be the least shifts with $c_i=1$, $d_h=1$, taking the least shift to be $\infty$ when no such overlap occurs.
+Put $m=i+h$, with $\tau^\infty=0$. We distinguish four
+cases:
+\begin{itemize}
+\item[(i)] $\ensuremath{w_{\A}}$ alternates,
+\item[(ii)] $\ensuremath{w_{\A}}$ does not alternate, and either $cd=0$ or $m\ge9$,
+\item[(iii)] $\ensuremath{w_{\A}}$ does not alternate, and $k/2<m\le8$,
+\item[(iv)] $\ensuremath{w_{\A}}$ does not alternate, and $m\le8$, $m\le k/2$.
+\end{itemize}
+Note that $\|c\|\le\tau^i/(1-\tau)$ and $\|d\|\le\tau^h/(1-\tau)$. If $c$ or $d$ vanishes, or if $m\ge9$ (in which
+case $i\ge5$ or $h\ge5$), it follows that
+\begin{equation}\label{cross}
+ \|c\|\,\|d\|\le\frac{\tau^m}{(1-\tau)^2},\qquad \|c\|+\|d\|\le\frac{\tau+\tau^5}{1-\tau}<1.2738,
+\end{equation}
+where $\tau^m$ is interpreted as zero if $cd=0$.
+
+(i) If $m<k$, then the first $k-i$ letters and the last $k-h$ letters of $\ensuremath{w_{\B}}$ alternate, and these two
+strings overlap, so that $\ensuremath{w_{\B}}$ alternates, a contradiction. Hence $cd=0$ or $m\ge k\ge12$, and
+$\|c\|\,\|d\|<0.0054$ by \eqref{cross}. By \eqref{selfnorm}, $\|a\|+\|b\|<0.6113$. The left side of
+\eqref{enough} is at most $0.69\times\frac4{27}$.
+
+(ii) By \eqref{cross}, $\|c\|\,\|d\|<0.0185$. By \eqref{selfnorm}, $\|a\|+\|b\|<0.3960$, and the left side of
+\eqref{enough} is at most $0.97\times\frac4{27}$.
+
+(iii) Since $k\ge10$ we have $6\le m\le8$ and $m<k$. By the first observation in the proof of Lemma
+\ref{fib}, both words have period $m$. We claim that neither has period three. If $m\in\{7,8\}$, a word with
+period three would be constant by \cite{FW}, since $3$ and $m$ are coprime and $3+m-1\le k$. Let $m=6$, and suppose that one of the words has period three. One of $i$, $h$ is at most
+three, and so the two words have in common a string of length at least $k-3\ge6$. Since each is
+determined by its period six and any six consecutive letters, both have period three and are segments of the same
+doubly infinite string of period three. Hence $c_n=1$ for some $n\le3$, and $d_n=1$ for some $n\le3$. As $\ensuremath{w_{\A}}\ne \ensuremath{w_{\B}}$, neither least shift
+equals three, and their sum $m$ is a multiple of three, so that $m=3$, a contradiction. By \eqref{selfnorm}, $\|a\|+\|b\|<0.2283$.
+
+Let $S$ be the suffix of $\ensuremath{w_{\A}}$ of length $k-i$, which is a prefix of $\ensuremath{w_{\B}}$, and let $S'$ be the suffix of $\ensuremath{w_{\B}}$ of length
+$k-h$, which is a prefix of $\ensuremath{w_{\A}}$. By the second observation in the proof of Lemma \ref{fib}, $S$ is constant if
+$c_{i+1}=1$, and $S'$ is constant if $d_{h+1}=1$. They are not both constant, since they are a suffix and a prefix
+of $\ensuremath{w_{\A}}$ whose lengths sum to more than $k$, and $\ensuremath{w_{\A}}$ would be constant. Hence
+\[
+ \|c\|\,\|d\|\le\frac{\tau^6}{1-\tau}\left(1+\frac{\tau^2}{1-\tau}\right)<0.0881 .
+\]
+If $i=1$ and $c_2=1$, then $\ensuremath{w_{\A}}=xz^{k-1}$ and $\ensuremath{w_{\B}}=z^{k-1}y$ with $x,y\ne z$, so that the words are reversals of one another and $a\equiv b$.
+This contradiction shows that $i=1$ implies $c_2=0$. Similarly $h=1$ implies $d_2=0$. If $i=1$ or $h=1$, then the other is at least five, and
+\[
+ \|c\|+\|d\|\le\tau\left(1+\frac{\tau^2}{1-\tau}\right)+\frac{\tau^5}{1-\tau}<0.9822 .
+\]
+Otherwise both are at least two and one is at least three, so that
+$\|c\|+\|d\|\le(\tau^2+\tau^3)/(1-\tau)<0.9822$ also.
+The left side of \eqref{enough} is at most $0.96\times\frac4{27}$.
+
+(iv) Since $m\le k/2$, both words have
+period $m$. Let $m'$ be the least period of $\ensuremath{w_{\A}}$. By \cite{FW}, $m'$ divides $m$. The suffix $S$ of $w_\A$ of length $k-i$ has
+length at least $m$ and is contained in both words, and each word is determined by its period $m$ together with
+any $m$ consecutive letters. Hence $\ensuremath{w_{\A}}$ and $\ensuremath{w_{\B}}$ are segments of the same doubly infinite string, with least period $m'$. Neither word is constant or alternating, and therefore $m'\ge3$. Two segments of this
+string of the same length at least $m'$ are equal if and only if their starting positions agree modulo $m'$. Let $1\le n\le k-m'$. Then
+$a_n=1$ if and only if $m'$ divides $n$, and the same holds for $b_n$. Furthermore, there exists a residue $u$ modulo $m'$, non-zero since
+$\ensuremath{w_{\A}}\ne \ensuremath{w_{\B}}$, such that $c_n=1$ if and only if $n\equiv u$, and $d_n=1$ if and only if $n\equiv-u$. It follows
+that $m'=i+h=m$. We write $G_m=1/(1-t^m)$. Then
+\[
+ a=G_m-1+\epsilon_1,\quad b=G_m-1+\epsilon_2,\quad c=t^iG_m+\epsilon_3,\quad d=t^hG_m+\epsilon_4,
+\]
+where each $\epsilon_l$ has coefficients in $\{-1,0,1\}$ and has order at least $k-m+1$. The last number is at
+least eight if $m=3$, and at least six if $m\ge4$. Hence $\|\epsilon_l\|\le\epsilon$, where $\epsilon=\tau^8/(1-\tau)<0.0158$ if
+$m=3$, and $\epsilon=\tau^6/(1-\tau)<0.0540$ if $m\ge4$. The main terms combine to give
+\[
+ (G_m-1)+(G_m-1)^2-t^mG_m^2=G_m\{G_m(1-t^m)-1\}=0,
+\]
+and therefore
+\begin{align*}
+ \xi&=\epsilon_1G_m+\epsilon_2(G_m-1)+\epsilon_1\epsilon_2-\epsilon_3t^hG_m-\epsilon_4t^iG_m-\epsilon_3\epsilon_4,\\
+ N_y-1&=-2(\epsilon_1-\epsilon_2)+(\epsilon_1-\epsilon_2)^2+y\xi .
+\end{align*}
+Let $r=\tau^m$ and $z=\tau+\tau^{m-1}$. Since $i+h=m$ and both
+shifts are positive, convexity gives $\tau^i+\tau^h\le z$. We have
+$\|G_m\|=1/(1-r)$ and $\|G_m-1\|=r/(1-r)$. Thus
+\begin{align*}
+ \|\xi\|&\le\epsilon\frac{1+r+z}{1-r}+2\epsilon^2,\\
+ \|N_y-1\|&\le4\epsilon+4\epsilon^2+4\|\xi\|,\\
+ \|E\|&\le1+\frac{2r+z}{1-r}+4\epsilon.
+\end{align*}
+For $m=3$ these bounds give $\|N_y-1\|<0.22$ and $\|E\|<2.43$.
+For $m\ge4$ we use $r\le\tau^4$ and $z\le\tau+\tau^3$ to obtain
+$\|N_y-1\|<0.68$ and $\|E\|<2.17$. In
+either case $4\tau^{k-1}\|E\|/(1-\|N_y-1\|)$ is at most $0.72\times\frac4{27}$, and Lemma \ref{growth} applies. This
+completes the proof of Theorem \ref{half} for long words.
+
+\section{Remaining proof for the larger winning-probability}\label{sec:half-analytic-proof}
+We complete the proof that each player wins with probability strictly less than
+$\frac12$. For words of length at least five, we group the remaining pairs according
+to how soon one word can follow the other, allowing the two occurrences to overlap.
+We treat words of lengths three and four separately.
+
+\begin{proof}[Proof of Theorem~\ref{half} for the remaining nonconstant cases]
+Subscripts denote coefficients. In particular,
+$a_i=1$ means that $w_{\A}$ has period $i$. The equal-index and constant-word cases were
+handled above. At length two the two nonconstant words have equal indices, so here $k\ge3$.
+Throughout this argument, $f\ge0$ means that every coefficient of the formal power series $f$
+is non-negative, and $f\pos$ means
+that every coefficient is strictly positive.
+
+\subsection{Identities for the remaining cases}
+Set
+\begin{gather*}
+ s=1-2t,\quad w=t^k,\quad E=1+a+b-c-d,\\
+ \kappa=1-a+b,\quad \xi=a+ab-cd,\quad L=\kappa+2\xi .
+\end{gather*}
+Let $Y=\sum_{n\ge0}2^n(1-2W_B(n))t^n$.
+We use the first-return identities from Section \ref{sec:returns}, the coefficient identity
+\eqref{green}, and the root identities \eqref{Yone}, \eqref{Ytwo} and \eqref{bobwins} proved above. In this notation put
+\begin{gather*}
+ Z=s((1+a)(1+b)-cd)+w(1+E),\\
+ Zp=s\xi+wE,\qquad Zq=s(b+ab-cd)+wE .
+\end{gather*}
+Here $q$ counts first returns from $\ensuremath{w_{\B}}$ to $\ensuremath{w_{\B}}$ before $\ensuremath{w_{\A}}$.
+The root calculation above gives
+\[
+g=1/(s\rho),\q \rho=2\psi-\kappa,\q
+1/\psi=1-qJ,\q s\psi(\psi-\kappa)=Zp,\q Zg\ge0,
+\]
+ and
+\[
+ sY=1-2wEg/\psi,\qquad ZpY=\xi+wE\kappa g .
+\]
+By \eqref{green}, $J$ has non-negative coefficients and constant coefficient one, so $J\ge1$.
+Write $D=qJ\ge0$. Since neither word is constant, both constant strings of each positive length avoid $\ensuremath{w_{\A}},\ensuremath{w_{\B}}$ on the circle. The trace formula of Section \ref{sec:circular} gives
+$-\log Z\ge2\sum_{m\ge1}t^m/m$, whence $1/Z\ge(1-t)^{-2}$ and $g\ge0$.
+All the input identities therefore apply under the hypotheses of the theorem.
+
+\subsection{The multiplier}
+Substitute $wE=s\psi(\psi-\kappa)-s\xi$ in the expression for $sY$. Since $1/s=(2\psi-\kappa)g$, this gives
+\[
+ Y=g(\kappa+2\xi/\psi)=g(L-2\xi D).
+\]
+In the rest of this section $R$ denotes a polynomial in $t$. The first-return
+matrix of Section \ref{sec:returns} will no longer be needed. For any polynomial
+$\lambda$ in $t$ put
+\[
+ \mathcal{F}=(s+\lambda w)^{-1},\qquad R=\lambda L-2E,\qquad S=E-\lambda\xi .
+\]
+Adding $\lambda wY$ to $sY$ gives
+\begin{equation}
+ Y=\mathcal{F}+wg\{\mathcal{F}R+2D\,\mathcal{F}S\}.                                   \label{1}
+\end{equation}
+It suffices to show $\mathcal{F}\pos$ and $\mathcal{F}R,\mathcal{F}S\ge0$. The choice $\lambda=2$ cancels the constant term of $R$. When a cross-overlap occurs at a small shift $j$, the term $2t^j$ that it contributes to $R$ allows us to subtract $t^j$ from $\lambda$. This adds $t^j\xi$ to $S$ and also changes the growth of $\mathcal{F}$.
+
+\subsection{Lengths at least five}\label{sec:half-analytic}
+\subsubsection{Bounds for shifted coefficients}\label{sec:shift-bound}
+Reversing both words interchanges $c,d$ and preserves the probabilities. Choose as follows, reversing if necessary.
+\[
+\begin{array}{c|c|c}
+\text{condition}&\lambda& x\\ \hline
+ c_1=1&2-t&8/15\\
+ c_1=d_1=0,\ c_2=1&2-t^2&6/11\\
+ c_1=d_1=c_2=d_2=0&2&5/9
+\end{array}
+\]
+Writing $\mathcal{F}_n=\co n \mathcal{F}$ and taking $\mathcal{F}_n=0$ for $n<0$, we have
+\begin{equation}
+ \mathcal{F}_0=1,\qquad x^{-1}\mathcal{F}_{n-1}\le \mathcal{F}_n\le2\mathcal{F}_{n-1}\quad(n\ge1).                 \label{2}
+\end{equation}
+Indeed $\mathcal{F}_n=2^n$ for $0\le n<k$. For $\lambda=2-t^j$ the amount subtracted from $2\mathcal{F}_{n-1}$ is $2\mathcal{F}_{n-k}-\mathcal{F}_{n-k-j}$. It is nonnegative by induction. For $n\ge k+j$ it is at most $(2-2^{-j})x^4 \mathcal{F}_{n-1}$, and $2-(2-2^{-j})x^4\ge1/x$ for the two indicated choices. For $n=k$ the ratio is $2-2^{2-k}\ge15/8$ and at $n=k+1$ when $j=2$ it is $2-4/(2^k-2)\ge 28/15$. For $\lambda=2$ use $2-2x^4\ge1/x$.
+
+Below, to bound a nonnegative series $P$ times $\mathcal{F}$ above by $P(x)\mathcal{F}$ we use \eqref{2} whenever $P(x)$ is finite. In the other direction $\mathcal{F}_{n-i}\ge2^{-i}\mathcal{F}_n$ only for $n\ge i$.
+In particular $(1-t^j)\mathcal{F}$ and $(1-t^j)^2\mathcal{F}$ are nonnegative for $j=1,2$.
+For the square with $j=1$ use $1-2x+1/4>0$ from degree two onwards, with linear coefficient zero. For $j=2$ use $1-2x^2>0$.
+We have $a_1=b_1=0$. A word of period two is alternating, and if $w_{\B}$ alternates then $w_{\A}$ must also, by the index order, giving equality. Thus $b\le t^3/(1-t)$, and either $a\le t^3/(1-t)$ or $a\le t^2/(1-t^2)$. Both of these upper bounds, when evaluated at $t=5/9$,
+are less than $1/2$.  Since $0<x\le 5/9$, it follows that $a(x)<1/2$ and $b(x)<1/2$.
+Consequently,
+\[
+ (1-a-b)\mathcal{F}\ge0,\qquad (1-\lambda a)\mathcal{F}\ge0,\qquad \lambda \mathcal{F}\ge0 .
+\]
+
+\subsubsection{Reduction when $c_j=1$, $j \in\{1,2\}$}\label{sec:shift-reduction}
+Write $u=t^j$ and $e=c-u$. Direct expansion gives
+\begin{align*}
+ R&=u(1-a-b)+2e(1-\lambda d)+2d(1-u)^2+2\lambda ab,\\
+ S&=(1-u)(1-a)-e+b(1-\lambda a)-d(1-u)^2+\lambda de .
+\end{align*}
+In either row $d_1=0$. For $j=1$ this follows since overlaps in both directions at shift one would force period two in both words. In general opposite overlaps at shifts $i,h$ force period $i+h$ in both words when $i+h<k$, by composing the two equalities. Consecutive overlaps in one direction force the longer common string to be constant, by comparing adjacent letters.
+
+We cannot have $d_2=d_3=1$. Otherwise the prefix of $w_{\A}$ of length $k-2$ is constant and $\ensuremath{w_{\A}}$ has period $j+2$. This makes $w_{\A}$ constant unless $j=2,k=5$. In that case $w_{\A}=zzzyz$ and $\ensuremath{w_{\B}}=zyzzz$ for letters $z,y$, by the two overlaps at shift two. These are reversals. Thus
+\[
+ d(x)\le\max\{x^3/(1-x),x^2+x^4/(1-x)\}<1/2
+ \qquad(x\le6/11).
+\]
+Hence $(1-\lambda d)\mathcal{F}\ge(1-2d)\mathcal{F}\ge0$, and $\mathcal{F}R\ge0$. To prove $\mathcal{F}S\ge0$ it suffices to bound the following cost by $\mathcal{F}$. At degree $n$ we call the coefficient of the following
+series divided by $\mathcal{F}_n$ the ratio.
+\begin{equation}
+ [u+(1-u)a+e+d(1-u)^2]\mathcal{F}.                                                 \label{3}
+\end{equation}
+
+\subsubsection{An overlap at shift one}\label{sec:shift-one}
+Here $x=8/15$. The common string $T$ of length $k-1$ is nonconstant, since otherwise the exterior letters are both forced and the words are reversals. Thus $c_2=0$. If $c_3=1$ then $T$ has period two by comparing its first and last $k-3$ letters. At least one word must then alternate. Indeed, if neither does, each repeats the adjacent end letter of $T$, and the words are reversals up to complementation. Hence $\ensuremath{w_{\A}}$ alternates in this case.
+
+If $\ensuremath{w_{\A}}$ alternates, $\ensuremath{w_{\B}}$ ends in a repeated letter, so $d\le t^{k-1}$. Only odd shifts occur in $c$, giving $e\le ta$. The cost in \eqref{3} is at most
+\[
+ [t+a+t^{k-1}(1-t)^2]\mathcal{F} .
+\]
+At degree $k-1$ its ratio to $\mathcal{F}_{k-1}$ is at most $1/2+1/3+1/16<1$. At smaller degrees the last term vanishes. At larger degrees use $(1-t)^2\mathcal{F}=1+t^2\mathcal{F}-\lambda w\mathcal{F}\le1+t^2\mathcal{F}$. The ratio is at most
+$x+x^2/(1-x^2)+x^6<1$.
+
+Otherwise $e\le t^4/(1-t)$, $a\le t^3/(1-t)$, and
+$d(1-t)^2 \mathcal{F}\le t^2(1-t)\mathcal{F}$. Through degree three the cost is bounded by $(t+t^2+t^3)\mathcal{F}$, which suffices. For $n\ge4$ the last term in \eqref{3} costs at most $x^2 \mathcal{F}_n/2$, by \eqref{2}. If $k=5$, $e\le t^4$ and $(1-t)a\mathcal{F}\le t^3 \mathcal{F}$, giving the bound
+$x+x^2/2+x^3+x^4<1$ for the ratio.
+For $k\ge6$ periods three and four together force constancy, since the first six letters of a word of period three are two copies of a triple, and period four equates all three letters. Thus either $a\le t^4/(1-t)$ or $a\le t^3+t^5/(1-t)$. The ratio is at most
+\[
+ x+x^2/2+\max\{x^4,x^3/2+x^5\}+x^4/(1-x)<1 .
+\]
+
+\subsubsection{An overlap at shift two and none at shift one}
+Here $x=6/11$ and $u=t^2$. If $c_3=1$ the common string of length $k-2$ is constant. A period at most $k-2$ in either word would force constancy. Hence $a=t^{k-1}$ and $b=0$. If the common letter is $z$ and the other letter is $y$, $\ensuremath{w_{\A}}=zyz^{k-2}$ and $w_{\B}$ ends in $y$. Its suffix can be a prefix of $w_{\A}$ only at length two. Thus $d\le t^{k-2}$. The ratio in \eqref{3} is at most
+\[
+ x^2+x^4+x^3/(1-x)+x^3<1,
+\]
+using $(1-u)\mathcal{F},(1-u)^2\mathcal{F}\le \mathcal{F}$.
+
+Suppose $c_3=0$. We have $(1-u)a\mathcal{F}\le x^2\mathcal{F}$, since the two upper bounds in Section~\ref{sec:shift-bound} give $t^3(1+t)\mathcal{F}$ or $t^2\mathcal{F}$, and $x^3(1+x)<x^2$.
+If $d_2=0$, then
+\[
+ d(1-u)^2 \mathcal{F}\le t^3(1+t)(1-u)\mathcal{F}.
+\]
+At $n\ge6$, \eqref{2} bounds the right side by $\tfrac34 x^3(1+x)\mathcal{F}_n$. At $n<6$ use $x^3(1+x)\mathcal{F}_n$ and truncate $e$ after degree five. The two bounds for the ratio are
+\[
+ 2x^2+x^4/(1-x)+\tfrac34x^3(1+x)<1,\qquad
+ 2x^2+x^4+x^5+x^3(1+x)<1 .
+\]
+
+If $d_2=1$, put $d=u+d'$. Now $e,d'\le t^4/(1-t)$. In the expression for $S$ in Section~\ref{sec:shift-reduction} retain the term $\lambda ue$ from $\lambda de$. Since $1-\lambda u=(1-u)^2$, the last two costs $e+d(1-u)^2$ in \eqref{3} can together be replaced by $(u+e+d')(1-u)^2$. For degrees $m\ge2$,
+\[
+ \co m (1-u)^2 \mathcal{F}\le \mathcal{F}_m-(2-x^2)\mathcal{F}_{m-2}\le \big(1-(2-x^2)/4\big)\mathcal{F}_m.
+\]
+Apply this saving only to $u(1-u)^2\mathcal{F}$ for $n\ge4$. For the terms involving $e,d'$ use $(1-u)^2\mathcal{F}\le \mathcal{F}$. If $k=5$ then $e,d'\le t^4$. If $k\ge6$ then $\ensuremath{w_{\A}}$ has period four, so it cannot have period three by Section~\ref{sec:shift-one}. Thus $(1-u)a\mathcal{F}\le t^4(1+t)\mathcal{F}$ in this latter case. The bounds for $n\ge4$ are respectively
+\begin{align*}
+ 2x^2+\big(1-(2-x^2)/4\big)x^2+2x^4 &<1,\\
+ x^2+x^4(1+x)+\big(1-(2-x^2)/4\big)x^2+2x^4/(1-x)&<1 .
+\end{align*}
+At $n<4$ the bound $3x^2<1$ suffices.
+
+\subsubsection{No cross-overlap at either shift}
+Here $\lambda=2$ and $x=5/9$. Put $T=t^3/(1-t)$. We have $c,d\le T$, $2T(x)<1$, so
+\[
+\mathcal{F}R=2\mathcal{F}(c(1-d)+d(1-c)+2ab)\ge0.
+\]
+ Also,
+\[
+ S=1-a-(c+d-2cd)+b(1-2a).
+\]
+In bounding $(c+d-2cd)\mathcal{F}$ above we may increase $c,d$ separately up to $T$, since $(1-2T)\mathcal{F}\ge0$. If $k=5$, simply use $c,d\le t^3+t^4$ and
+$x^2/(1-x^2)+2x^3+2x^4<1$.
+For $k\ge6$ at most one direction has both shifts three and four. Otherwise the prefix and suffix of each word of length $k-3$ are constant. They overlap for $k>6$, and for $k=6$ the words are reversals.
+By reversing both words if necessary, we may suppose that $d_3$ and $d_4$ are not both one. If $d_3=0$ increase $d$ to $tT$, and otherwise increase it to $T-t^4$. In the first case
+\[
+ T+tT-2tT^2\le t^3+2t^4+2t^5+2t^6 ,
+\]
+and in the second
+\[
+ T+(T-t^4)-2T(T-t^4)\le2t^3+t^4+2t^5 .
+\]
+These follow by expanding the geometric series. Both upper bounds evaluated at $x$, even after adding $x^2/(1-x^2)$ to cover $a$, are less than one. This proves $\mathcal{F}S\ge0$ and finishes the argument for $k\ge5$.
+
+\subsection{Lengths three and four}\label{sec:half-four}
+\subsubsection{$w_{\A}$ has a single proper border of length one}
+The index order forces $w_{\A}$ to have a border. At lengths three and four the possibilities for nonconstant $w_{\A}$ are a sole border of length one, or an alternating word of length four. In the first case $a=t^{k-1}$, $b=0$. Thus $w_{\A}$ has equal end letters and $w_{\B}$ has unequal end letters. Exactly one of $c,d$ has a term of degree $k-1$.
+
+Write $P=Zp/t^i$, $X_0=\xi/t^i$, where $i$ is the least period of $\ensuremath{w_{\A}}$ in the cases below. We shall also use the identity
+\begin{equation}
+ Y=X_0/P+t^{k-i}(E\kappa/P)g .                                              \label{4}
+\end{equation}
+In each use of \eqref{4} we check $X_0/P\pos$ and $E\kappa/P\ge0$.
+If there is no earlier cross-overlap then $P=1-t$, $X_0=E=1$, and \eqref{4} suffices.
+If $c_1=1$, after possible reversal, write $\ensuremath{w_{\A}}=zTz$. The second letter of $\ensuremath{w_{\A}}$ must differ from $z$. Otherwise $k=4$, $\ensuremath{w_{\A}}=zzvz$ with $v\ne z$, and $\ensuremath{w_{\B}}=zvzv$ would alternate. Hence $\ensuremath{w_{\B}}$ starts in the other letter and ends in $z$. The common string of length $k-1$ is nonconstant, excluding $c_2$, and the last two letters of $\ensuremath{w_{\B}}$ are $zz$, excluding a reverse overlap of length two. Therefore $c=t$, $d=t^{k-1}$, $P=(1-t)^2$ and $X_0=E=1-t$. Again
+\eqref{4} suffices, as $\kappa=1-t^{k-1}$.
+
+This leaves $k=4$ and a cross-overlap at shift two but none at shift one. Choose the direction so that
+\[
+ c=t^2+\epsilon t^3,\quad d=h t^2+(1-\epsilon)t^3,\quad
+ \epsilon,h\in\{0,1\},\quad h\le\epsilon .
+\]
+When both directions have shift two we have chosen the one with shift three as well. Put $Q=1-t-t^2$. For $\lambda=2-t^2$ we have $\mathcal{F}=1/((1-t)(1-t^3)Q)\pos$.
+The formula in Section~\ref{sec:shift-reduction} for $R$ still holds. Each of $1-t^3$, $1-\lambda d$ and $(1-t^2)^2$ divided by $Q$ is nonnegative. Indeed $d$ is zero, $t^2$ or $t^3$, and the coefficients of $1/Q$ are nondecreasing and at least double over two steps. Thus $\mathcal{F}R\ge0$.
+When $h=0$,
+\[
+ S=Q(1+t+t^2)+t^4+t^5+(1-\epsilon)(2-t^2)t^5,
+\]
+which becomes nonnegative after division by $Q$.
+When $h=1$,
+\[
+ S=Q(1+t-t^3)+t^4+2t^5-t^6-t^7.
+\]
+Here $(1+t-t^3)/(1-t)\ge0$, and the remaining terms divided by $Q$ are nonnegative by monotonicity. Hence $\mathcal{F}S\ge0$.
+
+\subsubsection{The alternating word of length four}
+Take $\ensuremath{w_{\A}}=0101$, so $a=t^2$. Use \eqref{4} with $i=2$.
+If $c_1=1$, then $\ensuremath{w_{\B}}=1011$ since $\ensuremath{w_{\B}}$ cannot alternate. Thus $b=t^3$, $c=t+t^3$, $d=0$ and
+\[
+ X_0=1+t^3,\quad P=(1-t)^2-t^4,\quad E=1-t+t^2,\quad \kappa=1-t^2+t^3.
+\]
+Both $E/(1-t)$ and $\kappa/(1-t)$ are nonnegative, so the geometric expansion in $t^4/(1-t)^2$ proves the assertion. Reversal and complementation give the case $d_1=1$.
+
+If the first cross-overlap is at shift two, take $c_2=1$. The word $w_{\B}$ begins with $01$ and cannot end in $01$, so $c=t^2$ and $d=b\in\{0,t^3\}$. Thus $X_0=E=1$, $P=(1-t)^2$, and \eqref{4} applies.
+
+Otherwise $w_{\B}$ cannot have equal end letters. For end letters zero, avoiding initial $01$ and constancy forces $w_{\B}=0010$, giving $d_1=1$. Reversal followed by complementation treats end letters one. Hence $b=0$ and either $c=d=t^3$ or $c=d=0$. In the former case
+\[
+ X_0=1-t^4,\qquad P=(1-t)^2,\qquad E=(1-t)(1+t+2t^2),
+\]
+and \eqref{4} applies with $\kappa=1-t^2$.
+
+Finally let $c=d=0$. Then $L=E=1+t^2$, $\xi=t^2$, and $D=qJ=wLJ/Z$. In particular $Y\le Lg$. By the trace argument of Section~\ref{sec:circular},
+$(1-t)^2/Z\ge1$ since $T_m\ge2$. Multiplying by the non-negative series
+$wLJ(1+t)/(1-t)$ and using $J\ge1$ gives
+\[
+ \kappa D\ge wL(1-t^2)/(1-t)^2\ge wL(1+2t).
+\]
+Using \eqref{1} with $\lambda=2$ before division gives
+\[
+ (s+2w)Y=1+2w\kappa Dg,\qquad
+ fY\ge1,\quad f=1-2t+2t^4-(2+4t)t^8 .
+\]
+To see that $1/f\pos$, let $P_0=(1-t)^2(1-t^2)$. Direct multiplication gives
+\[
+ P_0(1-2t^3-t^4-2t^5+t^8)-f=t^9(4+2t^2-t^3).
+\]
+The right side divided by $P_0$ is nonnegative, since $(2-t)/(1-t)\ge0$. Also
+$(1-2t^3-t^4-2t^5+t^8)/(1-t^3)\le1$, by pairing $t^8$ with $-t^5$.
+Thus $1-f/(P_0(1-t^3))$ is nonnegative with constant term zero. The geometric series now gives $1/f\ge1/(P_0(1-t^3))\pos$. This proves $Y\pos$ in the last case.
+\end{proof}
+
+
+
+\section{Formal verification}\label{lean}
+\begingroup\small
+
+Theorems~\ref{main} and \ref{half} and Proposition~\ref{exact} have been
+formally verified in Lean~4 using the mathematical library Mathlib.
+
+The formal proofs follow, in broad outline, the arguments of this paper.
+There are, however, some differences. In Section~\ref{sec:logs}, the
+application of Rouché's theorem is replaced by an inductive argument. For
+certain short words, the formal proof of Theorem~\ref{half} uses finite
+calculations checked by the Lean kernel, whereas the proof presented in
+Sections~\ref{sec:half-analytic}--\ref{sec:half-four} is analytic.
+
+The asymptotic behaviour of the signed generating function established in
+Section~\ref{sec:asymptotic} has been formally verified, including the
+positivity of $E(\tfrac12)$ and the existence of a finite limit for the
+remainder after subtraction of the leading singular term. The deduction of
+the asymptotic formula \eqref{asym} for $\Delta_n$ has been verified subject
+to the two probability estimates of Janson, Nica and Segert
+\cite[Thm~1.1]{JNS}. The proofs of these estimates have not been
+formalised in the present work.
+
+The formal development uses only the standard axioms of Lean, namely
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It
+contains no admitted proofs or additional axioms.
+
+The Lean formalisation, together with the manuscript and instructions for reproducing the verification, is available in the AbSharp2-reproduction directory (\url{https://github.com/jeffgrimmett/alice-and-bob/tree/review/absharp2-manuscript/AbSharp2-reproduction}) of the project repository. The folder contains the source files and a README describing how to build the manuscript and check the Lean development.
+
+\par\endgroup
+
+\section*{Declaration}
+
+The authors have no conflict of interest, and no data arose in this work.
+GPT-6.3 Astra and Claude Opus 5.6 assisted extensively with the mathematical
+arguments, the preparation of the manuscript and the Lean formalisation.
+The authors checked the formal definitions and statements against the
+corresponding mathematical claims, and accept responsibility for the
+mathematical content of the paper.
+
+This paper is an account of the authors' first experimentation with AI-assisted mathematics.
+
+\bibliographystyle{amsplain}
+\bibliography{ab-literature}
+\end{document}
